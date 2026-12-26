@@ -39,3 +39,17 @@ class SearchTest(unittest.TestCase):
                 '<span class="bili-video-card__stats--item"><svg></svg><span>1.2万</span>')
         self.assertEqual(normalize('bilibili', bilibili_rows(page)), [
             dict(id='BV1d2N16KE8s', title='视频', cover='https://i1.hdslb.com/bfs/archive/a.jpg', views=12000)])
+
+    def test_catalog_fallback(self):
+        from collect import collect
+        old = {'Rust': {'youtube': {'items': [{'id': 'old'}], 'updated': 'before'}}}
+
+        def lookup(site, word):
+            return {'error': 'timeout'} if site == 'youtube' else {'items': [{'id': 'new'}]}
+
+        topic = collect(['Rust'], old, lookup)['topics']['Rust']
+        self.assertTrue(topic['youtube']['stale'])
+        self.assertEqual(topic['youtube']['updated'], 'before')
+        self.assertEqual(topic['bilibili']['items'][0]['id'], 'new')
+        with self.assertRaises(RuntimeError):
+            collect(['Rust'], old, lambda *_: {'items': []})

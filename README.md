@@ -20,3 +20,11 @@ python3 -B vidnav.py
 在 Actions 的 Video search probe 中选择 Run workflow，或在本地运行 `python3 -B probe.py`。工作流也会在 main 上的搜索代码、测试或工作流变更时执行。每组最多检查 10 条，封面按图片文件头统计，播放量按成功解析的条数统计。搜索失败时查看摘要中的 HTTP 状态码，工作流完成仅代表检查已执行。不会发布网站或保存视频和图片。
 
 B 站分别检查网页和公开搜索接口（bilibili-api），接口仅用于对照。日志记录页面结构计数或接口错误码，不输出响应正文。
+
+## GitHub Pages 视频库
+
+[打开 VidNav](https://frankwang98.github.io/VidNav/)。编辑 [keywords.txt](keywords.txt)，每行一个公开关键词，提交到 main 即触发采集。每个词每站最多取 10 条。北京时间每天 02:17、08:17、14:17、20:17 计划刷新，实际运行可能延迟。也可在 Actions → Collect and publish VidNav 手动运行。
+
+发布目录仅包含网页和 videos.json。站内输入会立即匹配库内标题和主题，精确输入主题名时只查看该主题。清空显示所有主题并按平台视频 ID 去重。原站链接可以搜索库外内容。播放量是采集时的值。某组为空时尝试复用上次已发布的数据，所有组失败时不覆盖线上版本。直接运行 vidnav.py 仍可使用本地实时搜索。
+
+本地预览静态版本可运行 `python3 collect.py && python3 -m http.server 8000 --directory dist --bind 127.0.0.1`。
