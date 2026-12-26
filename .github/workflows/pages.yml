@@ -2,7 +2,7 @@ name: Collect and publish VidNav
 on:
   workflow_dispatch:
   schedule:
-    - cron: '17 */6 * * *'
+    - cron: '17 0 * * *'
   push:
     branches: [main]
     paths: [keywords.txt, index.html, collect.py, vidnav.py, .github/workflows/pages.yml]

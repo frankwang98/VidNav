@@ -6,11 +6,11 @@
 <style>
 *{box-sizing:border-box}
 body{margin:auto;background:#f7f8fc;color:#191c32;font:15px/1.5 system-ui,sans-serif;max-width:1512px;padding:0 4% 60px}
-header,nav,form,.heading,aside,footer{display:flex;align-items:center;gap:12px}
+header,nav,form,.heading,footer{display:flex;align-items:center;gap:12px}
 header{padding:22px 0;border-bottom:1px solid #e3e5ef;font:bold 24px system-ui;letter-spacing:-1px}
 .logo{background:#6146ed;color:white;border-radius:11px;width:36px;text-align:center;line-height:36px;font-size:17px}
-small,#status,aside{font:13px/1.6 system-ui;color:#696d80;letter-spacing:0}
-form{margin-left:auto;width:min(42%,350px);background:white;border:1px solid #dfe1eb;border-radius:12px;padding:8px 12px;color:#74788e}
+small,#status,#sources{font:13px/1.6 system-ui;color:#696d80;letter-spacing:0}
+form{position:relative;margin-left:auto;width:min(42%,350px);background:white;border:1px solid #dfe1eb;border-radius:12px;padding:8px 12px;color:#74788e}
 form:focus-within{border-color:#6146ed}
 input,button,select{font:inherit;border:none;background:none;color:inherit;letter-spacing:normal}
 input{width:0;flex:1;outline:none;font:14px system-ui;color:#22243a}
@@ -29,8 +29,16 @@ h1{font-size:24px;margin:0}
 #topics button[aria-pressed=true]{background:#5943d7;color:white;border-color:#5943d7;box-shadow:0 5px 14px #5234bf21}
 #topics [aria-pressed=true] small{color:#e4dfff}
 #topics [aria-pressed=true] svg{color:white;background:#ffffff26}
-aside{justify-content:flex-end;flex-wrap:wrap;margin-top:12px}
-aside:empty{display:none}
+#more{white-space:nowrap;border-left:1px solid #e3e5ef;padding-left:10px}
+#sources{position:absolute;top:calc(100% + 6px);right:0;z-index:5;width:100%;min-width:200px;background:white;padding:6px;border:1px solid #e3e5ef;border-radius:12px;box-shadow:0 8px 28px #2022451a}
+#sources a,#sources span{display:block;padding:9px 12px;border-radius:7px}
+#sources a:hover,#sources a:focus-visible{background:#f2f0ff;color:#5943d7}
+#sources a:after{content:'↗';float:right}
+#board{display:flex;align-items:center;flex:1;max-width:420px;margin:auto;background:radial-gradient(#37394b 1px,transparent 1px) 0 0/4px 4px,#151729;color:#ffca66;border-radius:9px;padding:0 10px;height:36px;overflow:hidden;font:600 16px monospace;letter-spacing:4px}
+#board span{white-space:nowrap;width:100%;animation:ticker 10s linear infinite;animation-delay:-3s;text-shadow:0 0 8px #ff9f36aa}
+#board[aria-pressed=true] span{animation-play-state:paused}
+@keyframes ticker{from{transform:translateX(100%)}to{transform:translateX(-120px)}}
+@media(prefers-reduced-motion:reduce){#board span{animation:none}}
 nav{margin:28px 0 8px;gap:5px;flex-wrap:wrap}
 nav button{padding:7px 14px;border-radius:9px;font-size:14px}
 nav [aria-pressed=true]{background:#22243a;color:white}
@@ -51,15 +59,18 @@ footer button{margin-left:auto;padding:4px 0}
 @media(max-width:1200px){#topics button{padding:12px;gap:4px 7px}main{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:1020px){#topics{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:850px){main{grid-template-columns:repeat(2,minmax(0,1fr))}header small{display:none}form{width:55%}}
-@media(max-width:620px){header{gap:7px;font-size:20px}.heading{margin:20px 0 12px}h1{font-size:21px}#topics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#topics button{font-size:14px;padding:10px}nav button{padding:6px}nav{margin-top:20px}form{gap:4px;padding:8px}main{gap:14px}aside{gap:8px}}
+@media(max-width:620px){header{gap:7px;font-size:20px}.heading{margin:20px 0 12px}h1{font-size:21px}#topics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#topics button{font-size:14px;padding:10px}nav button{padding:6px}nav{margin-top:20px}form{gap:4px;padding:8px}main{gap:14px}header{flex-wrap:wrap}#board{order:3;flex-basis:100%;max-width:none;margin-top:6px}form{width:calc(100% - 124px)}form svg{display:none}#more{padding:0 3px}}
 @media(max-width:540px){main{grid-template-columns:1fr}}
 </style>
 <header><span class="logo">▶</span>VidNav<small>跨平台视频搜索</small>
+<button id="board" aria-label="广告位招租，暂停滚动" aria-pressed="false"><span>广告位招租</span></button>
 <form><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="8" r="6"/><path d="M13 13L19 19"/></svg>
-<input type="search" aria-label="视频关键词" required maxlength="120" value="自动驾驶" placeholder="输入视频关键词"><button>搜索</button></form></header>
+<input type="search" aria-label="视频关键词" required maxlength="120" value="自动驾驶" placeholder="输入视频关键词"><button>搜索</button>
+<button id="more" type="button" aria-controls="sources" aria-expanded="false">原站 ▾</button>
+<div id="sources" hidden></div></form></header>
 <div class="heading"><h1>浏览主题</h1><a id="suggest" target="_blank" rel="noopener noreferrer" href="https://github.com/frankwang98/VidNav/issues/new?title=建议关键词%EF%BC%9A">＋ 建议关键词 ↗</a></div>
 <div id="topics"></div>
-<aside></aside>
+
 <nav aria-label="平台筛选"></nav>
 <div role="status" id="status"></div>
 <main></main>
@@ -127,7 +138,6 @@ let busy=false,failed=false
 function render(){
  $('main').replaceChildren()
  $('nav').replaceChildren()
- $('aside').replaceChildren()
  const groups={}
  for(const [site,source] of Object.entries(data)){
   const items=(source.items||[]).filter(item=>!demo||('自动驾驶 '+item.title).toLowerCase().includes(query.toLowerCase()))
@@ -154,7 +164,7 @@ function render(){
   sort.value==='views'?' · 当前结果降序，未知播放量排最后':' · 按各站原始排名交替展示')
  if(libraryMode){
   $('#status').textContent=failed?'视频库加载失败，请刷新重试':!catalog?'正在加载视频库…':
-   (results.length?results.length+' 条视频':'库内暂无匹配视频，可点击上方链接到原站搜索')+
+   (results.length?results.length+' 条视频':'库内暂无匹配视频，可在搜索框选择「原站」继续搜索')+
    ' · 更新于 '+new Date(catalog.updated).toLocaleString('zh-CN')+
    (missing?' · 部分来源未更新':'')
  }
@@ -162,16 +172,43 @@ function render(){
 }
 function updateLinks(){
  const term=$('input').value.trim()
- $('aside').replaceChildren()
  $('#suggest').href='https://github.com/frankwang98/VidNav/issues/new?'+new URLSearchParams({
   title:'建议关键词：'+term,body:'希望收录的关键词：'+term+'\n\n希望看到哪些内容（选填）：'
  })
- if(!term) return
- element($('aside'),'span','去原站搜')
+ const sources=$('#sources')
+ sources.replaceChildren()
+ if(!term){
+  element(sources,'span','请先输入关键词或选择主题')
+  return
+ }
  for(const key of ['youtube','bilibili','xhs']){
   const [name,,url]=sites[key]
-  link($('aside'),url+encodeURIComponent(term),name+' ↗')
+  link(sources,url+encodeURIComponent(term),name)
  }
+}
+function toggleSources(open){
+ $('#sources').hidden=!open
+ $('#more').setAttribute('aria-expanded',open)
+}
+$('#more').onclick=()=>toggleSources($('#sources').hidden)
+document.addEventListener('click',event=>{
+ if(!event.target.closest('form')||event.target.closest('#sources a')) toggleSources(false)
+})
+$('form').onkeydown=event=>{
+ if(event.key==='Escape'&&!$('#sources').hidden){
+  event.preventDefault()
+  toggleSources(false)
+  $('#more').focus()
+ }
+}
+$('form').onfocusout=event=>{
+ if(!$('form').contains(event.relatedTarget)) toggleSources(false)
+}
+$('#board').onclick=event=>{
+ const board=event.currentTarget
+ const paused=board.getAttribute('aria-pressed')!=='true'
+ board.setAttribute('aria-pressed',paused)
+ board.setAttribute('aria-label','广告位招租，'+(paused?'继续':'暂停')+'滚动')
 }
 const icons={
  '':['M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z','#6346db','#eeeaff'],
@@ -223,7 +260,7 @@ async function loadLibrary(){
  $('input').value=''
  $('input').required=false
  $('input').placeholder='筛选视频库'
- $('small').textContent='跨平台视频库 · 每 6 小时更新'
+ $('small').textContent='跨平台视频库 · 每日更新'
  render()
  try{
   const response=await fetch('./videos.json',{cache:'no-cache'})
@@ -242,6 +279,7 @@ async function loadLibrary(){
 }
 $('form').onsubmit=async event=>{
  event.preventDefault()
+ toggleSources(false)
  if(libraryMode) return searchLibrary()
  const value=$('input').value.trim()
  if(!value) return
