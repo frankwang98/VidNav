@@ -68,6 +68,9 @@ footer button{margin-left:auto;padding:4px 0}
 <input type="search" aria-label="视频关键词" required maxlength="120" value="自动驾驶" placeholder="输入视频关键词"><button>搜索</button>
 <button id="more" type="button" aria-controls="sources" aria-expanded="false">原站 ▾</button>
 <div id="sources" hidden></div></form></header>
+<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:16px;font-size:13px">
+<a href="https://frankwang98.asia/webnav/" style="color:#4857c5;font-weight:600">← WebNav 网址导航</a>
+<time id="catalog-date" style="color:#566079"></time></div>
 <div class="heading"><h1>浏览主题</h1><a id="suggest" target="_blank" rel="noopener noreferrer" href="https://github.com/frankwang98/VidNav/issues/new?title=建议关键词%EF%BC%9A">＋ 建议关键词 ↗</a></div>
 <div id="topics"></div>
 
@@ -257,7 +260,7 @@ async function loadLibrary(){
  demo=false
  data={}
  query=''
- $('input').value=''
+ $('input').value=(new URLSearchParams(location.hash.slice(1)).get('q')||'').slice(0,120)
  $('input').required=false
  $('input').placeholder='筛选视频库'
  $('small').textContent='跨平台视频库 · 每日更新'
@@ -266,6 +269,12 @@ async function loadLibrary(){
   const response=await fetch('./videos.json',{cache:'no-cache'})
   if(!response.ok) throw Error()
   catalog=await response.json()
+  const updated=new Date(catalog.updated)
+  if(Number.isFinite(updated.getTime())){
+   const stamp=$('#catalog-date')
+   stamp.dateTime=updated.toISOString()
+   stamp.textContent='视频库更新于 '+updated.toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})+' 北京时间'
+  }
   const counts=new Map(),all=new Set()
   for(const [word,sources] of Object.entries(catalog.topics)){
    const ids=Object.entries(sources).flatMap(([site,source])=>source.items.map(item=>site+item.id))
