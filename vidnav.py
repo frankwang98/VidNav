@@ -62,14 +62,17 @@ def parse_views(value):
 
 
 def bilibili_rows(page):
-    for card in page.split('class="bili-video-card__wrap"')[1:]:
-        link = re.search(r'href="//www.bilibili.com/video/(BV\w{10})/', card)
-        image = re.search(r'<img src="(//[^"]+)" alt="([^"]+)"', card)
+    for card in page.split('bili-video-card__wrap')[1:]:
+        link = re.search(r'/video/(BV[a-zA-Z0-9]{10})(?=[/?"#])', card)
+        image = re.search(r'<img\b[^>]*>', card)
+        alt = re.search(r'\balt="([^"]+)"', image[0]) if image else None
+        title = alt or re.search(r'<h3\b[^>]*\btitle="([^"]+)"', card)
+        cover = re.search(r'//[\w.-]+\.hdslb\.com/[^"\s@?]+', card)
         stats = re.search(r'bili-video-card__stats--item.*?</svg>\s*<span[^>]*>([^<]+)', card, re.S)
-        if link and image:
-            yield dict(url='https://www.bilibili.com/video/' + link[1], title=image[2],
+        if link and title:
+            yield dict(url='https://www.bilibili.com/video/' + link[1], title=title[1],
                        views=stats[1] if stats else None,
-                       thumbnail={'src': 'https:' + image[1].split('@')[0]})
+                       thumbnail={'src': 'https:' + cover[0] if cover else ''})
 
 
 def youtube_rows(page):
