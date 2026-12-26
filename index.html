@@ -61,6 +61,24 @@ footer button{margin-left:auto;padding:4px 0}
 @media(max-width:850px){main{grid-template-columns:repeat(2,minmax(0,1fr))}header small{display:none}form{width:55%}}
 @media(max-width:620px){header{gap:7px;font-size:20px}.heading{margin:20px 0 12px}h1{font-size:21px}#topics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#topics button{font-size:14px;padding:10px}nav button{padding:6px}nav{margin-top:20px}form{gap:4px;padding:8px}main{gap:14px}header{flex-wrap:wrap}#board{order:3;flex-basis:100%;max-width:none;margin-top:6px}form{width:calc(100% - 124px)}form svg{display:none}#more{padding:0 3px}}
 @media(max-width:540px){main{grid-template-columns:1fr}}
+
+.nav-pair,.search-modes{display:flex;align-items:center;gap:4px;padding:4px;background:#8087ab1c;border-radius:14px;width:fit-content}
+.nav-pair a,.search-modes button{font:600 13px/1.4 system-ui;color:inherit;background:none;padding:7px 14px;border:none;border-radius:10px;text-decoration:none;cursor:pointer}
+.nav-pair a:hover,.search-modes button:hover{background:#8087ab26}
+.nav-pair a[aria-current],.search-modes button[aria-pressed=true]{background:#5546ce;color:white;box-shadow:0 2px 6px #39259d26}
+@media(max-width:420px){.search-modes button,.nav-pair a{padding:7px 10px}}
+
+#theme-switch{cursor:pointer;border-radius:10px;padding:8px 10px;background:#8087ab1c}
+#catalog-date{margin-left:auto}
+html[data-theme=dark]{color-scheme:dark;background:#111521}
+[data-theme=dark] body{background:#111521;color:#ecedff}
+[data-theme=dark] :is(article,form,#sources,#topics button:not([aria-pressed=true]),select){background:#1d2233;border-color:#363d54;color:#ecedff}
+[data-theme=dark] input::placeholder{color:#b9c1db}
+[data-theme=dark] input{color:white}
+[data-theme=dark] :is(small,#status,footer,#catalog-date){color:#b9c1db!important}
+[data-theme=dark] :is(#suggest,form button,footer strong){color:#bbaeff}
+[data-theme=dark] nav [aria-pressed=true]{background:#5546ce}
+[data-theme=dark] header{border-color:#363d54}
 </style>
 <header><span class="logo">▶</span>VidNav<small>跨平台视频搜索</small>
 <button id="board" aria-label="广告位招租，暂停滚动" aria-pressed="false"><span>广告位招租</span></button>
@@ -69,7 +87,7 @@ footer button{margin-left:auto;padding:4px 0}
 <button id="more" type="button" aria-controls="sources" aria-expanded="false">原站 ▾</button>
 <div id="sources" hidden></div></form></header>
 <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:16px;font-size:13px">
-<a href="https://frankwang98.asia/webnav/" style="color:#4857c5;font-weight:600">← WebNav 网址导航</a>
+<div class="nav-pair" role="group" aria-label="产品"><a href="https://frankwang98.asia/webnav/">WebNav</a><a aria-current="page" href="./">VidNav</a></div><button id="theme-switch" type="button"></button>
 <time id="catalog-date" style="color:#566079"></time></div>
 <div class="heading"><h1>浏览主题</h1><a id="suggest" target="_blank" rel="noopener noreferrer" href="https://github.com/frankwang98/VidNav/issues/new?title=建议关键词%EF%BC%9A">＋ 建议关键词 ↗</a></div>
 <div id="topics"></div>
@@ -79,6 +97,24 @@ footer button{margin-left:auto;padding:4px 0}
 <main></main>
 <script>
 const libraryMode=false
+const themeButton=document.getElementById('theme-switch')
+const systemDark=matchMedia('(prefers-color-scheme: dark)')
+const themes={system:'◐ 系统',light:'☀ 浅色',dark:'☾ 深色'}
+let preference='system'
+function applyTheme(value){
+ preference=Object.hasOwn(themes,value)?value:'system'
+ document.documentElement.dataset.theme=preference==='system'?(systemDark.matches?'dark':'light'):preference
+ themeButton.textContent=themes[preference]
+ themeButton.setAttribute('aria-label','切换主题，当前 '+themes[preference])
+}
+try{preference=localStorage.getItem('fw.theme')}catch{}
+applyTheme(preference)
+themeButton.onclick=()=>{
+ applyTheme({system:'light',light:'dark',dark:'system'}[preference])
+ try{localStorage.setItem('fw.theme',preference)}catch{}
+}
+systemDark.addEventListener('change',()=>applyTheme(preference))
+window.addEventListener('storage',event=>{if(event.key==='fw.theme')applyTheme(event.newValue)})
 let catalog
 const sites={
  youtube:['YouTube','https://www.youtube.com/watch?v=','https://www.youtube.com/results?search_query=','#f64b55','#9f153f'],
