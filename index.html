@@ -68,7 +68,10 @@ footer button{margin-left:auto;padding:4px 0}
 .nav-pair a[aria-current],.search-modes button[aria-pressed=true]{background:#5546ce;color:white;box-shadow:0 2px 6px #39259d26}
 @media(max-width:420px){.search-modes button,.nav-pair a{padding:7px 10px}}
 
-#theme-switch{cursor:pointer;border-radius:10px;padding:8px 10px;background:#8087ab1c}
+#theme-switch{display:flex;gap:2px;border-radius:14px;padding:4px;background:#8087ab1c}
+#theme-switch button{padding:7px 10px;border-radius:10px;cursor:pointer;font:600 13px/1.4 system-ui;white-space:nowrap}
+#theme-switch button[aria-pressed=true]{background:#5546ce;color:white}
+@media(max-width:440px){#theme-switch button{padding:7px 6px}.nav-pair a{padding:7px 6px}}
 #catalog-date{margin-left:auto}
 html[data-theme=dark]{color-scheme:dark;background:#111521}
 [data-theme=dark] body{background:#111521;color:#ecedff}
@@ -87,7 +90,11 @@ html[data-theme=dark]{color-scheme:dark;background:#111521}
 <button id="more" type="button" aria-controls="sources" aria-expanded="false">原站 ▾</button>
 <div id="sources" hidden></div></form></header>
 <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:16px;font-size:13px">
-<div class="nav-pair" role="group" aria-label="产品"><a href="https://frankwang98.asia/webnav/">WebNav</a><a aria-current="page" href="./">VidNav</a></div><button id="theme-switch" type="button"></button>
+<div class="nav-pair" role="group" aria-label="产品"><a href="https://frankwang98.asia/webnav/">WebNav</a><a aria-current="page" href="./">VidNav</a></div><div id="theme-switch" role="group" aria-label="外观">
+<button type="button" data-choice="light">☀ 白天</button>
+<button type="button" data-choice="dark">☾ 黑夜</button>
+<button type="button" data-choice="system">系统</button>
+</div>
 <time id="catalog-date" style="color:#566079"></time></div>
 <div class="heading"><h1>浏览主题</h1><a id="suggest" target="_blank" rel="noopener noreferrer" href="https://github.com/frankwang98/VidNav/issues/new?title=建议关键词%EF%BC%9A">＋ 建议关键词 ↗</a></div>
 <div id="topics"></div>
@@ -104,13 +111,15 @@ let preference='system'
 function applyTheme(value){
  preference=Object.hasOwn(themes,value)?value:'system'
  document.documentElement.dataset.theme=preference==='system'?(systemDark.matches?'dark':'light'):preference
- themeButton.textContent=themes[preference]
- themeButton.setAttribute('aria-label','切换主题，当前 '+themes[preference])
+ for(const button of themeButton.children){
+  button.setAttribute('aria-pressed',String(button.dataset.choice===preference))
+ }
 }
 try{preference=localStorage.getItem('fw.theme')}catch{}
 applyTheme(preference)
-themeButton.onclick=()=>{
- applyTheme({system:'light',light:'dark',dark:'system'}[preference])
+themeButton.onclick=event=>{
+ if(!event.target.dataset.choice)return
+ applyTheme(event.target.dataset.choice)
  try{localStorage.setItem('fw.theme',preference)}catch{}
 }
 systemDark.addEventListener('change',()=>applyTheme(preference))
