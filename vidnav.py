@@ -93,15 +93,27 @@ def youtube_rows(page):
                 stack.extend(node.values())
 
 
-def public_search(site, query):
+def public_search(site, query, *, diagnostics=False):
     if site == 'bilibili':
         url = 'https://search.bilibili.com/all?' + urlencode(dict(keyword=query))
     else:
         url = 'https://www.youtube.com/results?' + urlencode(dict(search_query=query))
     request = Request(url, headers={'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36'})
     with urlopen(request, timeout=6) as response:
-        rows = bilibili_rows(response.read().decode()) if site == 'bilibili' else youtube_rows(response.read().decode())
-        return dict(items=normalize(site, rows))
+        page = response.read().decode()
+        rows = bilibili_rows(page) if site == 'bilibili' else youtube_rows(page)
+        result = dict(items=normalize(site, rows))
+        if diagnostics:
+            result['status'] = response.status
+            if site == 'bilibili':
+                result['signals'] = {
+                    'host': urlsplit(response.url).hostname, 'chars': len(page),
+                    'ids': len(set(re.findall(r'BV[a-zA-Z0-9]{10}', page))),
+                    'cards': page.count('bili-video-card__wrap'),
+                    'verification': any(t in page for t in ('安全验证', '访问异常', '风控', '验证中心')),
+                    'error_page': '出错啦' in page,
+                }
+        return result
 
 
 def search(site, query):

@@ -18,3 +18,5 @@ python3 -B vidnav.py
 ## GitHub Actions 网络测试
 
 在 Actions 的 Video search probe 中选择 Run workflow，或在本地运行 `python3 -B probe.py`。工作流也会在 main 上的搜索代码、测试或工作流变更时执行。每组最多检查 10 条，封面按图片文件头统计，播放量按成功解析的条数统计。搜索失败时查看摘要中的 HTTP 状态码，工作流完成仅代表检查已执行。不会发布网站或保存视频和图片。
+
+B 站分别检查网页和公开搜索接口（bilibili-api），接口仅用于对照。日志记录页面结构计数或接口错误码，不输出响应正文。
