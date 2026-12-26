@@ -5,52 +5,59 @@
 <title>VidNav · 跨平台视频搜索</title>
 <style>
 *{box-sizing:border-box}
-body{margin:auto;background:#f6f7fb;color:#171a2e;font:15px/1.6 system-ui,sans-serif;max-width:1180px;padding:0 5% 60px}
-header,nav,form,.row{display:flex;align-items:center;gap:10px}
-header{padding:28px 0;font:bold 24px system-ui;letter-spacing:-1px}
-.logo{background:#6146ed;color:white;border-radius:12px;width:38px;text-align:center;line-height:38px;font-size:18px}
-small{margin-left:auto;font:13px system-ui;color:#65677c;letter-spacing:0}
-h1{text-align:center;font-size:clamp(28px,4vw,44px);letter-spacing:-1px;margin:16px 0 22px}
-em{color:#6446eb;font-style:normal}
-form{max-width:740px;margin:auto;padding:7px 7px 7px 20px;border:1px solid #deddeb;background:white;border-radius:18px;box-shadow:0 10px 32px #49359110}
-form:focus-within{border-color:#826cff}
-input,button{font:inherit;border:none;background:none;color:inherit}
-input{flex:1;min-width:0;font-size:17px;outline:none}
-button{cursor:pointer;padding:9px 17px;border-radius:11px}
-form button{background:#6146ed;color:white;padding:12px 26px}
-button:hover{opacity:.78}
-nav{margin-top:28px;flex-wrap:wrap;gap:4px;color:#55596c}
-[aria-pressed=true]{background:#202236;color:white}
-#status{font-size:13px;color:#696d80;margin:16px 0}
-main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(285px,100%),1fr));gap:20px}
-select{margin-left:auto;padding:9px 12px;border:1px solid #deddeb;border-radius:10px;background:white;color:inherit;font:inherit}
-aside{text-align:center;font-size:13px;margin:14px auto;color:#676587}
-aside a{margin:0 10px}
-footer strong{color:#5143ab}
-.title{overflow-wrap:anywhere}
-a{text-decoration:none;color:inherit}
-a:hover{color:#6146ed}
-article{background:white;border:1px solid #e8e9f2;border-radius:18px;overflow:hidden;margin-bottom:18px;transition:.2s}
-article:hover{transform:translateY(-3px);box-shadow:0 10px 25px #29224812}
+body{margin:auto;background:#f7f8fc;color:#191c32;font:15px/1.5 system-ui,sans-serif;max-width:1512px;padding:0 4% 60px}
+header,nav,form,.heading,aside,footer{display:flex;align-items:center;gap:12px}
+header{padding:22px 0;border-bottom:1px solid #e3e5ef;font:bold 24px system-ui;letter-spacing:-1px}
+.logo{background:#6146ed;color:white;border-radius:11px;width:36px;text-align:center;line-height:36px;font-size:17px}
+small,#status,aside{font:13px/1.6 system-ui;color:#696d80;letter-spacing:0}
+form{margin-left:auto;width:min(42%,350px);background:white;border:1px solid #dfe1eb;border-radius:12px;padding:8px 12px;color:#74788e}
+form:focus-within{border-color:#6146ed}
+input,button,select{font:inherit;border:none;background:none;color:inherit;letter-spacing:normal}
+input{width:0;flex:1;outline:none;font:14px system-ui;color:#22243a}
+button,select{cursor:pointer}
+form button{font:14px system-ui;color:#6146ed}
+a{color:inherit;text-decoration:none}
+a:hover,button:hover{color:#6146ed}
+.heading{justify-content:space-between;margin:32px 0 16px}
+h1{font-size:24px;margin:0}
+#suggest{font-size:14px;color:#5841ce;font-weight:600}
+#topics{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+#topics button{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 10px;padding:16px;border:1px solid #e5e6f0;background:white;border-radius:16px;text-align:left;font-weight:650;overflow-wrap:anywhere;transition:.16s}
+#topics svg{grid-row:1/3;width:34px;height:34px;padding:6px;border-radius:10px;background:var(--tint);color:var(--ink)}
+#topics span{min-width:0}
+#topics button:hover{border-color:#8877ee;transform:translateY(-2px)}
+#topics button[aria-pressed=true]{background:#5943d7;color:white;border-color:#5943d7;box-shadow:0 5px 14px #5234bf21}
+#topics [aria-pressed=true] small{color:#e4dfff}
+#topics [aria-pressed=true] svg{color:white;background:#ffffff26}
+aside{justify-content:flex-end;flex-wrap:wrap;margin-top:12px}
+aside:empty{display:none}
+nav{margin:28px 0 8px;gap:5px;flex-wrap:wrap}
+nav button{padding:7px 14px;border-radius:9px;font-size:14px}
+nav [aria-pressed=true]{background:#22243a;color:white}
+select{margin-left:auto;font-size:14px;padding:7px 0}
+#status{margin:10px 0 16px}
+main{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 18px}
+article{display:flex;flex-direction:column;background:white;border:1px solid #e7e8f1;border-radius:15px;overflow:hidden;transition:.18s}
+article:hover{transform:translateY(-3px);box-shadow:0 10px 24px #29224812}
 .cover{aspect-ratio:16/9;position:relative;display:grid;place-items:center;overflow:hidden;background:linear-gradient(130deg,var(--a),var(--b));color:white}
-.cover:before,.cover:after{content:'';position:absolute;width:90%;aspect-ratio:1;border-radius:50%;border:1px solid #ffffff66;box-shadow:0 0 0 22px #ffffff12,0 0 0 44px #ffffff12,0 0 0 66px #ffffff12;left:-44%;top:22%}
-.cover:after{left:65%;top:-80%}
-.cover b{font-size:32px;letter-spacing:-1px}
+.cover b{font-size:26px}
 .cover span{position:absolute;bottom:10px;right:12px;font-size:12px}
-img{position:absolute;width:100%;height:100%;object-fit:cover;z-index:1}
-.title{padding:16px 18px;font-weight:600;min-height:80px}
-footer{display:flex;justify-content:space-between;padding:0 13px 14px 18px;align-items:center;color:#747789;font-size:13px}
-footer button{padding:5px}
-@media(max-width:760px){main{grid-template-columns:1fr}nav{margin-top:36px}button{padding:8px 10px}h1{margin-top:20px}}
-#topics{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:20px auto 0}
-#topics button{border-radius:30px;background:#eae8f9;color:#5646aa;padding:6px 14px;font-size:14px}
-#topics button[aria-pressed=true]{background:#6146ed;color:white}
-#topics:empty{display:none}
+img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.title{margin:12px 14px 8px;line-height:1.5;min-height:3em;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+footer{margin-top:auto;gap:8px;padding:0 14px 12px;color:#696d80;font-size:12px;flex-wrap:wrap}
+footer strong{color:#cb2936}
+article[data-site=bilibili] strong{color:#007eaa}
+footer button{margin-left:auto;padding:4px 0}
+@media(max-width:1200px){#topics button{padding:12px;gap:4px 7px}main{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1020px){#topics{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:850px){main{grid-template-columns:repeat(2,minmax(0,1fr))}header small{display:none}form{width:55%}}
+@media(max-width:620px){header{gap:7px;font-size:20px}.heading{margin:20px 0 12px}h1{font-size:21px}#topics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#topics button{font-size:14px;padding:10px}nav button{padding:6px}nav{margin-top:20px}form{gap:4px;padding:8px}main{gap:14px}aside{gap:8px}}
+@media(max-width:540px){main{grid-template-columns:1fr}}
 </style>
-<header><span class="logo">▶</span>VidNav<small>跨平台视频搜索</small></header>
-<h1>一次搜索，<em>发现好视频</em></h1>
-<form><svg width="22" height="22" fill="none" stroke="#777991" stroke-width="2"><circle cx="9" cy="9" r="7"/><path d="M14 14L21 21"/></svg>
-<input aria-label="视频关键词" required maxlength="120" value="自动驾驶" placeholder="输入视频关键词"><button>搜索</button></form>
+<header><span class="logo">▶</span>VidNav<small>跨平台视频搜索</small>
+<form><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="8" r="6"/><path d="M13 13L19 19"/></svg>
+<input type="search" aria-label="视频关键词" required maxlength="120" value="自动驾驶" placeholder="输入视频关键词"><button>搜索</button></form></header>
+<div class="heading"><h1>浏览主题</h1><a id="suggest" target="_blank" rel="noopener noreferrer" href="https://github.com/frankwang98/VidNav/issues/new?title=建议关键词%EF%BC%9A">＋ 建议关键词 ↗</a></div>
 <div id="topics"></div>
 <aside></aside>
 <nav aria-label="平台筛选"></nav>
@@ -84,9 +91,12 @@ function link(parent,url,text){
 function card(parent,site,item){
  const [name,base,,a,b]=sites[site],url=base+item.id
  const article=element(parent,'article'),anchor=link(article,url)
+ article.dataset.site=site
+ anchor.title=item.title
  const cover=element(anchor,'div')
  cover.className='cover'
  cover.style.cssText='--a:'+a+';--b:'+b
+ cover.setAttribute('aria-hidden','true')
  element(cover,'b',name)
  element(cover,'span','暂无封面')
  const src=item.cover||(site==='youtube'?'https://i.ytimg.com/vi/'+item.id+'/hqdefault.jpg':'')
@@ -148,15 +158,39 @@ function render(){
    ' · 更新于 '+new Date(catalog.updated).toLocaleString('zh-CN')+
    (missing?' · 部分来源未更新':'')
  }
- if(!query) return
+ updateLinks()
+}
+function updateLinks(){
+ const term=$('input').value.trim()
+ $('aside').replaceChildren()
+ $('#suggest').href='https://github.com/frankwang98/VidNav/issues/new?'+new URLSearchParams({
+  title:'建议关键词：'+term,body:'希望收录的关键词：'+term+'\n\n希望看到哪些内容（选填）：'
+ })
+ if(!term) return
+ element($('aside'),'span','去原站搜')
  for(const key of ['youtube','bilibili','xhs']){
   const [name,,url]=sites[key]
-  const a=link($('aside'),url+encodeURIComponent(query),name+' ↗')
-  a.onclick=()=>{
-   if($('input').value.trim()&&$('input').value.trim()!==query) $('form').requestSubmit()
-   a.href=url+encodeURIComponent(query)
-  }
+  link($('aside'),url+encodeURIComponent(term),name+' ↗')
  }
+}
+const icons={
+ '':['M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z','#6346db','#eeeaff'],
+ '自动驾驶':['M3 11l3-7h12l3 7v8H3z M3 11h18 M6 15h2 M16 15h2 M5 19v2 M19 19v2','#1468d3','#e6f1ff'],
+ '机器人路径规划':['M12 3v4 M4 7h16v13H4z M8 12v2 M16 12v2 M10 17h4 M1 12v4 M23 12v4','#087c74','#daf6ef'],
+ ROS2:['M5 3h5v5H5z M15 3h5v5h-5z M10 16h5v5h-5z M7 8v4h10V8 M12 12v4','#7956c8','#f0eaff'],
+ 'Rust 编程':['M8 6l-6 6 6 6 M16 6l6 6-6 6 M14 3l-4 18','#b64a17','#ffebdd'],
+ AI:['M10 4Q11 12 19 13Q11 14 10 22Q9 14 1 13Q9 12 10 4Z M19 1v7 M15.5 4.5h7','#bb3982','#ffe6f3']
+}
+function topicButton(word,count){
+ const button=element($('#topics'),'button')
+ button.value=word
+ const [path,ink,tint]=icons[word]||['M3 4h8l11 11-7 7L3 10z M7 8h1','#5943d7','#eeeaff']
+ button.style.setProperty('--ink',ink)
+ button.style.setProperty('--tint',tint)
+ button.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="'+path+'"/></svg>'
+ element(button,'span',word||'全部主题')
+ if(count!=null) element(button,'small',count+' 条视频')
+ button.onclick=()=>{$('input').value=word;$('form').requestSubmit()}
 }
 function searchLibrary(){
  if(!catalog) return
@@ -172,11 +206,11 @@ function searchLibrary(){
   for(const [word,sources] of exact?[exact]:topics){
    const source=sources[site]
    error ||= !!source.stale
-   for(const item of source.items){
-    if((word+' '+item.title).toLowerCase().includes(term)) unique.set(item.id,item)
+   for(const [rank,item] of source.items.entries()){
+    if((word+' '+item.title).toLowerCase().includes(term)&&!unique.has(item.id)) unique.set(item.id,{...item,rank})
    }
   }
-  data[site]={items:[...unique.values()],error}
+  data[site]={items:[...unique.values()].sort((a,b)=>a.rank-b.rank),error}
  }
  for(const button of document.querySelectorAll('#topics button'))
   button.setAttribute('aria-pressed',button.value.toLowerCase()===term)
@@ -188,19 +222,21 @@ async function loadLibrary(){
  query=''
  $('input').value=''
  $('input').required=false
- $('input').placeholder='搜索视频库中的标题或关键词'
+ $('input').placeholder='筛选视频库'
  $('small').textContent='跨平台视频库 · 每 6 小时更新'
  render()
  try{
   const response=await fetch('./videos.json',{cache:'no-cache'})
   if(!response.ok) throw Error()
   catalog=await response.json()
-  for(const word of ['',...Object.keys(catalog.topics)]){
-   const button=element($('#topics'),'button',word||'全部主题')
-   button.value=word
-   button.onclick=()=>{$('input').value=word;searchLibrary()}
+  const counts=new Map(),all=new Set()
+  for(const [word,sources] of Object.entries(catalog.topics)){
+   const ids=Object.entries(sources).flatMap(([site,source])=>source.items.map(item=>site+item.id))
+   ids.forEach(id=>all.add(id))
+   counts.set(word,ids.length)
   }
-  $('input').oninput=searchLibrary
+  topicButton('',all.size)
+  counts.forEach((count,word)=>topicButton(word,count))
   searchLibrary()
  }catch{failed=true;render()}
 }
@@ -226,6 +262,8 @@ $('form').onsubmit=async event=>{
  }catch{if(id===sequence) failed=true}
  finally{if(id===sequence){busy=false;render()}}
 }
+$('input').oninput=()=>libraryMode&&catalog?searchLibrary():updateLinks()
+if(!libraryMode) $('h1').textContent='视频搜索'
 if(libraryMode) loadLibrary()
 else if(location.protocol==='file:') render()
 else $('form').requestSubmit()
