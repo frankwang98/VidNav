@@ -1,0 +1,18 @@
+name: Video search probe
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [vidnav.py, probe.py, test_vidnav.py, .github/workflows/probe.yml]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -B -m unittest
+      - run: python3 -B probe.py

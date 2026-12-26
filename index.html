@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VidNav · 跨平台视频搜索</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;background:#f6f7fb;color:#171a2e;font:15px/1.6 system-ui,sans-serif;max-width:1180px;padding:0 5% 60px}
+header,nav,form,.row{display:flex;align-items:center;gap:10px}
+header{padding:28px 0;font:bold 24px system-ui;letter-spacing:-1px}
+.logo{background:#6146ed;color:white;border-radius:12px;width:38px;text-align:center;line-height:38px;font-size:18px}
+small{margin-left:auto;font:13px system-ui;color:#65677c;letter-spacing:0}
+h1{text-align:center;font-size:clamp(28px,4vw,44px);letter-spacing:-1px;margin:16px 0 22px}
+em{color:#6446eb;font-style:normal}
+form{max-width:740px;margin:auto;padding:7px 7px 7px 20px;border:1px solid #deddeb;background:white;border-radius:18px;box-shadow:0 10px 32px #49359110}
+form:focus-within{border-color:#826cff}
+input,button{font:inherit;border:none;background:none;color:inherit}
+input{flex:1;min-width:0;font-size:17px;outline:none}
+button{cursor:pointer;padding:9px 17px;border-radius:11px}
+form button{background:#6146ed;color:white;padding:12px 26px}
+button:hover{opacity:.78}
+nav{margin-top:28px;flex-wrap:wrap;gap:4px;color:#55596c}
+[aria-pressed=true]{background:#202236;color:white}
+#status{font-size:13px;color:#696d80;margin:16px 0}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(285px,100%),1fr));gap:20px}
+select{margin-left:auto;padding:9px 12px;border:1px solid #deddeb;border-radius:10px;background:white;color:inherit;font:inherit}
+aside{text-align:center;font-size:13px;margin:14px auto;color:#676587}
+aside a{margin:0 10px}
+footer strong{color:#5143ab}
+.title{overflow-wrap:anywhere}
+a{text-decoration:none;color:inherit}
+a:hover{color:#6146ed}
+article{background:white;border:1px solid #e8e9f2;border-radius:18px;overflow:hidden;margin-bottom:18px;transition:.2s}
+article:hover{transform:translateY(-3px);box-shadow:0 10px 25px #29224812}
+.cover{aspect-ratio:16/9;position:relative;display:grid;place-items:center;overflow:hidden;background:linear-gradient(130deg,var(--a),var(--b));color:white}
+.cover:before,.cover:after{content:'';position:absolute;width:90%;aspect-ratio:1;border-radius:50%;border:1px solid #ffffff66;box-shadow:0 0 0 22px #ffffff12,0 0 0 44px #ffffff12,0 0 0 66px #ffffff12;left:-44%;top:22%}
+.cover:after{left:65%;top:-80%}
+.cover b{font-size:32px;letter-spacing:-1px}
+.cover span{position:absolute;bottom:10px;right:12px;font-size:12px}
+img{position:absolute;width:100%;height:100%;object-fit:cover;z-index:1}
+.title{padding:16px 18px;font-weight:600;min-height:80px}
+footer{display:flex;justify-content:space-between;padding:0 13px 14px 18px;align-items:center;color:#747789;font-size:13px}
+footer button{padding:5px}
+@media(max-width:760px){main{grid-template-columns:1fr}nav{margin-top:36px}button{padding:8px 10px}h1{margin-top:20px}}
+</style>
+<header><span class="logo">▶</span>VidNav<small>跨平台视频搜索</small></header>
+<h1>一次搜索，<em>发现好视频</em></h1>
+<form><svg width="22" height="22" fill="none" stroke="#777991" stroke-width="2"><circle cx="9" cy="9" r="7"/><path d="M14 14L21 21"/></svg>
+<input aria-label="视频关键词" required maxlength="120" value="自动驾驶" placeholder="输入视频关键词"><button>搜索</button></form>
+<aside></aside>
+<nav aria-label="平台筛选"></nav>
+<div role="status" id="status"></div>
+<main></main>
+<script>
+const sites={
+ youtube:['YouTube','https://www.youtube.com/watch?v=','https://www.youtube.com/results?search_query=','#f64b55','#9f153f'],
+ bilibili:['哔哩哔哩','https://www.bilibili.com/video/','https://search.bilibili.com/all?keyword=','#50cdea','#3463cd'],
+ douyin:['抖音','https://www.douyin.com/video/','https://www.douyin.com/search/','#162137','#75337c']
+}
+sites.xhs=['小红书','https://www.xiaohongshu.com/explore/','https://www.xiaohongshu.com/search_result?type=51&keyword=','#fd4860','#ab1838']
+const examples={
+ youtube:{items:[{id:'v8jSsPYyukA',title:'特斯拉自动驾驶技术介绍'}]},
+ bilibili:{items:[{id:'BV1d2N16KE8s',title:'SparseDrive Carla 闭环仿真'}]},
+ douyin:{items:[{id:'7719928463683144987',title:'为什么自动驾驶开始用扩散模型规划轨迹'}]}
+}
+const $=selector=>document.querySelector(selector)
+let data=examples,query='自动驾驶',filter='all',demo=true,sequence=0
+function element(parent,tag,text){
+ const el=document.createElement(tag)
+ if(text) el.textContent=text
+ parent.append(el)
+ return el
+}
+function link(parent,url,text){
+ return Object.assign(element(parent,'a',text),{href:url,target:'_blank',rel:'noopener noreferrer'})
+}
+function card(parent,site,item){
+ const [name,base,,a,b]=sites[site],url=base+item.id
+ const article=element(parent,'article'),anchor=link(article,url)
+ const cover=element(anchor,'div')
+ cover.className='cover'
+ cover.style.cssText='--a:'+a+';--b:'+b
+ element(cover,'b',name)
+ element(cover,'span','暂无封面')
+ const src=item.cover||(site==='youtube'?'https://i.ytimg.com/vi/'+item.id+'/hqdefault.jpg':'')
+ if(src){
+  const img=element(cover,'img')
+  img.alt=''
+  img.referrerPolicy='no-referrer'
+  img.onerror=()=>img.remove()
+  img.src=src
+ }
+ element(anchor,'div',item.title).className='title'
+ const foot=element(article,'footer')
+ element(foot,'strong',name)
+ if(item.views!=null) element(foot,'span',item.views.toLocaleString('zh-CN')+' 次播放')
+ const copy=element(foot,'button','复制链接')
+ copy.onclick=async()=>{
+  try{await navigator.clipboard.writeText(url);copy.textContent='已复制'}
+  catch{prompt('复制视频链接',url)}
+ }
+}
+const sort=document.createElement('select')
+sort.setAttribute('aria-label','结果排序')
+sort.add(new Option('相关性最高','rank'))
+sort.add(new Option('播放量最多','views'))
+sort.onchange=render
+let busy=false,failed=false
+function render(){
+ $('main').replaceChildren()
+ $('nav').replaceChildren()
+ $('aside').replaceChildren()
+ const groups={}
+ for(const [site,source] of Object.entries(data)){
+  const items=(source.items||[]).filter(item=>!demo||('自动驾驶 '+item.title).toLowerCase().includes(query.toLowerCase()))
+  if(items.length) groups[site]=items
+ }
+ if(!groups[filter]) filter='all'
+ const keys=Object.keys(groups)
+ for(const key of ['all',...keys]){
+  if(!keys.length) break
+  const button=element($('nav'),'button',key==='all'?'全部':sites[key][0])
+  button.setAttribute('aria-pressed',key===filter)
+  button.onclick=()=>{filter=key;render()}
+ }
+ if(keys.length) $('nav').append(sort)
+ const results=keys.filter(key=>filter==='all'||key===filter)
+  .flatMap(site=>groups[site].map((item,rank)=>({site,item,rank})))
+ if(sort.value==='views') results.sort((a,b)=>(b.item.views??-1)-(a.item.views??-1))
+ else results.sort((a,b)=>a.rank-b.rank)
+ for(const {site,item} of results) card($('main'),site,item)
+ const missing=Object.values(data).some(v=>v.error)
+ $('#status').textContent=busy?'正在搜索…':failed?'本地搜索服务不可用':demo?
+  '示例模式 · '+results.length+' 条样例':'「'+query+'」 · '+results.length+' 条视频'+
+  (missing?' · 部分来源请求失败':'')+(!results.length?' · 请尝试其他关键词或站内搜索':
+  sort.value==='views'?' · 当前结果降序，未知播放量排最后':' · 按各站原始排名交替展示')
+ for(const key of ['youtube','bilibili','xhs']){
+  const [name,,url]=sites[key]
+  const a=link($('aside'),url+encodeURIComponent(query),name+' ↗')
+  a.onclick=()=>{
+   if($('input').value.trim()&&$('input').value.trim()!==query) $('form').requestSubmit()
+   a.href=url+encodeURIComponent(query)
+  }
+ }
+}
+$('form').onsubmit=async event=>{
+ event.preventDefault()
+ const value=$('input').value.trim()
+ if(!value) return
+ query=value
+ filter='all'
+ const id=++sequence
+ if(location.protocol==='file:') return render()
+ demo=false
+ busy=true
+ failed=false
+ data={}
+ render()
+ try{
+  const response=await fetch('/api/search?q='+encodeURIComponent(query),{headers:{'X-VidNav':'1'}})
+  if(!response.ok) throw Error()
+  const result=await response.json()
+  if(id===sequence) Object.assign(data,result)
+ }catch{if(id===sequence) failed=true}
+ finally{if(id===sequence){busy=false;render()}}
+}
+if(location.protocol==='file:') render()
+else $('form').requestSubmit()
+</script>
+</html>
