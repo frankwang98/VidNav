@@ -86,3 +86,16 @@ class CuratedTest(unittest.TestCase):
             (root / 'curated.json').write_text(json.dumps(rows))
             with self.assertRaises(ValueError):
                 read_curated(root)
+
+    def test_invalid_cover(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        from collect import read_curated
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            rows = read_curated()
+            rows[0]['cover'] = 'javascript:alert(1)'
+            (root / 'curated.json').write_text(json.dumps(rows))
+            with self.assertRaises(ValueError):
+                read_curated(root)

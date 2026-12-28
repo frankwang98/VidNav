@@ -50,6 +50,15 @@ def read_curated(root=Path(__file__).resolve().parent):
             raise ValueError('Missing curated information')
         if 'year' in row and (type(row['year']) is not int or not 1880 <= row['year'] <= 2100):
             raise ValueError('Invalid year')
+        if 'cover' in row or 'cover_source' in row:
+            for field in ('cover', 'cover_source'):
+                value = row.get(field)
+                if not isinstance(value, str) or not value.strip():
+                    raise ValueError('Missing curated cover provenance')
+                image_url = urlsplit(value)
+                if (image_url.scheme != 'https' or not image_url.hostname
+                        or image_url.username or image_url.password):
+                    raise ValueError('Invalid curated cover URL')
         if not isinstance(row.get('sources'), list) or not row['sources']:
             raise ValueError('Missing curated sources')
         urls = set()

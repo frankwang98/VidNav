@@ -45,12 +45,44 @@ h2{font-size:18px;line-height:1.3;margin:1px 0;overflow-wrap:anywhere}
 .note{margin-top:18px;line-height:1.6}
 @media(max-width:950px){main{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){header{gap:8px}nav{order:3;margin:0;width:100%;justify-content:space-between;flex-wrap:nowrap}nav a{font-size:13px;padding:8px 9px}.switch{margin-left:auto}.switch button{padding:7px 8px;font-size:12px}main{grid-template-columns:1fr}.heading{margin-top:18px}h1{font-size:23px}.controls input{min-width:0;width:100%;flex-basis:100%}article{padding:14px}}
+
+.site-header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--header-line,#e3e5ef);font:inherit;letter-spacing:normal}
+.site-identity,.header-actions{display:flex;align-items:center;gap:10px;min-width:0}
+.site-brand{display:inline-flex;align-items:center;gap:8px;flex:none;font:750 22px/1 system-ui;letter-spacing:-.7px;color:inherit;text-decoration:none}
+.site-header .logo{display:inline-grid;place-items:center;width:34px;height:34px;line-height:1;font-size:16px;flex:none}
+.site-products,.site-channels,.site-theme{display:flex;align-items:center;gap:2px;padding:3px;background:#8087ab1c;border-radius:10px;white-space:nowrap}
+.site-products a,.site-channels a,.site-theme button{border:0;padding:6px 9px;border-radius:7px;font:600 13px/1.4 system-ui;letter-spacing:normal;color:inherit;background:none;text-decoration:none;white-space:nowrap;cursor:pointer}
+.site-products a:hover,.site-channels a:hover,.site-theme button:hover{background:#8087ab26}
+.site-products a[aria-current=page],.site-channels a[aria-current=page],.site-theme button[aria-pressed=true]{background:#5546ce;color:#fff}
+.header-actions{margin-left:auto;justify-content:flex-end;flex-wrap:wrap;gap:8px}
+.site-header a:focus-visible,.site-header button:focus-visible{outline:2px solid #8877ee;outline-offset:2px}
+[data-theme=dark] .site-header{--header-line:#363d54}
+@media(max-width:760px){.site-header{gap:8px;padding:10px 0}.site-identity{width:100%;justify-content:space-between}.header-actions{width:100%;justify-content:space-between;gap:6px;margin-left:0}.site-brand{font-size:21px}}
+@media(max-width:440px){.site-brand{font-size:20px}.site-header .logo{width:30px;height:30px}.site-products a,.site-channels a,.site-theme button{font-size:12px;padding:6px 6px}.site-channels,.site-theme{gap:1px;padding:2px}.site-theme{margin-left:auto}}
+
+/* Poster-first cards keep the title and official viewing choices below the preview. */
+article{padding:0;overflow:hidden}
+.featured-cover{position:relative;display:grid;place-items:center;aspect-ratio:16/9;overflow:hidden;border-bottom:1px solid var(--line);background:linear-gradient(140deg,#4c48a9,#27385e);color:white;text-decoration:none}
+.featured-cover[data-kind="纪录片"]{background:linear-gradient(140deg,#176969,#183452)}
+.featured-cover[data-kind="英语频道"]{background:linear-gradient(140deg,#956c28,#49366b)}
+.featured-cover .cover-fallback{display:grid;place-items:center;gap:5px;text-align:center;padding:12px;font-weight:650;line-height:1.4}
+.featured-cover .cover-fallback span{font-size:27px;opacity:.85}
+.featured-cover .cover-fallback small{font-size:11px;font-weight:400;opacity:.8}
+.featured-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#161927;opacity:0;transition:opacity .15s}
+.featured-cover img.loaded{opacity:1}
+.featured-cover img.portrait{object-fit:contain}
+.featured-cover:hover img.loaded{filter:brightness(1.06)}
+.card-body{padding:14px;display:flex;flex:1;min-width:0;flex-direction:column}
+.card-top{margin-bottom:5px}.card-top .icon{display:none}
+@media(max-width:640px){article{padding:0}.card-body{padding:13px}}
 </style>
-<header>
-<a class="brand" href="./"><span class="logo">▶</span>VidNav</a>
-<nav aria-label="频道"><a href="./">视频搜索</a><a data-channel="film" href="./channels.html?channel=film">电影剧集</a><a data-channel="learn" href="./channels.html?channel=learn">学习纪录</a></nav>
-<div class="switch" role="group" aria-label="外观"><button type="button" data-theme-choice="light">☀ 白天</button><button type="button" data-theme-choice="dark">☾ 黑夜</button><button type="button" data-theme-choice="system">系统</button></div>
-</header>
+<header class="site-header">
+<div class="site-identity"><a class="site-brand" href="./"><span class="logo" aria-hidden="true">▶</span>VidNav</a><div class="site-products" role="group" aria-label="产品"><a href="https://frankwang98.asia/webnav/">WebNav</a><a href="./" aria-current="page">VidNav</a></div></div>
+
+<div class="header-actions">
+<div class="site-channels" id="channels" role="navigation" aria-label="频道"><a href="./">视频搜索</a><a data-channel="film" href="./channels.html?channel=film">电影剧集</a><a data-channel="learn" href="./channels.html?channel=learn">学习纪录</a></div>
+<div class="site-theme" id="theme-switch" role="group" aria-label="外观"><button type="button" data-theme-choice="light">☀ 白天</button><button type="button" data-theme-choice="dark">☾ 黑夜</button><button type="button" data-theme-choice="system">系统</button></div>
+</div></header>
 <div class="heading"><div><h1 id="title"></h1><p>人工精选 · 原站观看 · 手动更新</p></div><span id="status" role="status">正在加载…</span></div>
 <div class="controls"><div class="filters" aria-label="类型筛选" role="group"></div><input id="query" type="search" aria-label="筛选当前频道" placeholder="搜索片名、类型或年份"></div>
 <main aria-label="精选资源"></main>
@@ -99,13 +131,39 @@ function render(){
  for(const r of matches){
   const card=element(container,'article')
   card.dataset.id=r.id
-  const top=element(card,'div',null,'card-top')
+
+  const cover=element(card,'a',null,'featured-cover')
+  cover.dataset.kind=r.kind
+  cover.href=r.sources[0].url;cover.target='_blank';cover.rel='noopener noreferrer'
+  cover.setAttribute('aria-label','打开'+r.title+'的首选观看入口')
+  const fallback=element(cover,'div',null,'cover-fallback')
+  fallback.setAttribute('aria-hidden','true')
+  element(fallback,'span',icons[r.kind]||'▶')
+  element(fallback,'strong',r.title)
+  element(fallback,'small','暂无封面')
+  if(r.cover){
+   try{
+    const url=new URL(r.cover)
+    if(url.protocol==='https:'){
+     const img=element(cover,'img')
+     img.alt='';img.loading='lazy';img.referrerPolicy='no-referrer'
+     img.onload=()=>{
+      if(img.naturalWidth<img.naturalHeight*1.05)img.classList.add('portrait')
+      img.classList.add('loaded')
+     }
+     img.onerror=()=>img.remove()
+     img.src=url.href
+    }
+   }catch{}
+  }
+  const body=element(card,'div',null,'card-body')
+  const top=element(body,'div',null,'card-top')
   element(top,'div',icons[r.kind]||'▶','icon').setAttribute('aria-hidden','true')
   const info=element(top,'div',null,'info')
   element(info,'div',[r.kind,r.year].filter(Boolean).join(' · '),'kind')
   element(info,'h2',r.title);element(info,'div',r.subtitle,'subtitle')
-  element(card,'p',r.description,'desc')
-  const sources=element(card,'div',null,'sources')
+  element(body,'p',r.description,'desc')
+  const sources=element(body,'div',null,'sources')
   for(const s of r.sources){
    let url;try{url=new URL(s.url);if(url.protocol!=='https:')continue}catch{continue}
    const a=element(sources,'a',null,'source')
