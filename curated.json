@@ -207,6 +207,29 @@
     ]
   },
   {
+    "id": "lurk",
+    "channel": "film",
+    "kind": "电视剧",
+    "title": "潜伏",
+    "subtitle": "Lurk · 孙红雷、姚晨版",
+    "year": 2008,
+    "description": "以余则成与翠平的经历呈现信念、人性与谍战年代的抉择。",
+    "sources": [
+      {
+        "provider": "YouTube · 百纳经典独播剧场",
+        "access": "公开入口",
+        "scope": "30 集播放列表",
+        "url": "https://www.youtube.com/playlist?list=PLwEZ9TU8jLG8qEHivbNNjYS4GwL82ebgV"
+      },
+      {
+        "provider": "YouTube · 百纳经典独播剧场",
+        "access": "公开入口",
+        "scope": "第 1 集完整版",
+        "url": "https://www.youtube.com/watch?v=uqfIpRfa18A"
+      }
+    ]
+  },
+  {
     "id": "liang-lin",
     "channel": "learn",
     "kind": "纪录片",
