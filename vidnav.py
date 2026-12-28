@@ -141,6 +141,10 @@ class Handler(BaseHTTPRequestHandler):
         url = urlsplit(self.path)
         if url.path == '/':
             return self.reply(Path(__file__).with_name('index.html').read_bytes(), 'text/html')
+        static = {'/channels.html': ('channels.html', 'text/html'), '/curated.json': ('curated.json', 'application/json')}
+        if url.path in static:
+            filename, mime = static[url.path]
+            return self.reply(Path(__file__).with_name(filename).read_bytes(), mime)
         if url.path != '/api/search':
             return self.send_error(404)
         query = parse_qs(url.query).get('q', [''])[0].strip()

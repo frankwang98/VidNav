@@ -12,6 +12,13 @@
 - 按平台筛选，按相关性或播放量排序。播放量以采集时为准。
 - 库里没找到？输入关键词后，点击右上角搜索框内的「原站」选择 YouTube、哔哩哔哩或小红书继续搜索，或点击「建议关键词」在 GitHub 提交公开建议，审核后加入主题。
 
+## 精选频道（手动更新）
+
+- [电影剧集](https://frankwang98.asia/VidNav/channels.html?channel=film)：电影、电视剧。
+- [学习纪录](https://frankwang98.asia/VidNav/channels.html?channel=learn)：纪录片、学习频道。
+
+片单维护于 [curated.json](curated.json)，每条资源可添加多个正版来源，优先公开点播入口，并标注会员、地区限制及资源范围（全集、单集等）。提交到 `main` 后自动发布，日常视频采集不会修改片单。VidNav 仅提供链接，实际播放、收费和地区版权以原站为准。
+
 ## 更新视频库
 
 视频库计划每天北京时间 08:17 覆盖刷新，不累积历史结果。要添加主题，编辑 [keywords.txt](keywords.txt)，每行一个关键词。提交到 `main` 后会自动采集并发布，无需等待下一轮定时更新。

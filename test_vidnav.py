@@ -53,3 +53,36 @@ class SearchTest(unittest.TestCase):
         self.assertEqual(topic['bilibili']['items'][0]['id'], 'new')
         with self.assertRaises(RuntimeError):
             collect(['Rust'], old, lambda *_: {'items': []})
+
+
+class CuratedTest(unittest.TestCase):
+    def test_catalog_and_publishing(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        from collect import read_curated, publish
+        rows = read_curated()
+        self.assertTrue(any(r['channel'] == 'film' and r['kind'] == '电影' for r in rows))
+        self.assertTrue(any(r['channel'] == 'film' and r['kind'] == '电视剧' for r in rows))
+        self.assertTrue(any(r['channel'] == 'learn' and r['kind'] == '纪录片' for r in rows))
+        self.assertTrue(any(r['channel'] == 'learn' and r['kind'] == '英语频道' for r in rows))
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d) / 'dist'
+            publish({'updated': '2026-12-28T00:00:00Z', 'topics': {}}, out)
+            self.assertEqual(json.loads((out / 'curated.json').read_text()), rows)
+            self.assertIn('const libraryMode=true', (out / 'index.html').read_text())
+            self.assertIn('channels.html?channel=film', (out / 'index.html').read_text())
+            self.assertTrue((out / 'channels.html').is_file())
+
+    def test_invalid_curated(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        from collect import read_curated
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            rows = read_curated()
+            rows[0]['sources'][0]['url'] = 'javascript:alert(1)'
+            (root / 'curated.json').write_text(json.dumps(rows))
+            with self.assertRaises(ValueError):
+                read_curated(root)

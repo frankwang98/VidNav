@@ -3,6 +3,7 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.request import urlopen
+from urllib.parse import urlsplit
 
 from vidnav import POOL, search
 
@@ -30,6 +31,51 @@ def collect(keywords, previous, lookup=search):
     return dict(updated=now, topics=topics)
 
 
+def read_curated(root=Path(__file__).resolve().parent):
+    """Validate the manually maintained catalog before publishing it."""
+    rows = json.loads((root / 'curated.json').read_text(encoding='utf-8'))
+    kinds = {'film': {'电影', '电视剧'}, 'learn': {'纪录片', '英语频道'}}
+    access = {'公开入口', '会员', '部分会员', '地区限制', '会员状态以平台为准'}
+    if not isinstance(rows, list) or not rows:
+        raise ValueError('Expected a nonempty curated list')
+    ids = set()
+    for row in rows:
+        if not isinstance(row, dict) or not isinstance(row.get('id'), str) or not row['id'] or row['id'] in ids:
+            raise ValueError('Invalid or duplicate curated ID')
+        ids.add(row['id'])
+        if row.get('kind') not in kinds.get(row.get('channel'), set()):
+            raise ValueError('Invalid curated channel or type')
+        if any(not isinstance(row.get(field), str) or not row[field].strip()
+               for field in ('title', 'subtitle', 'description')):
+            raise ValueError('Missing curated information')
+        if 'year' in row and (type(row['year']) is not int or not 1880 <= row['year'] <= 2100):
+            raise ValueError('Invalid year')
+        if not isinstance(row.get('sources'), list) or not row['sources']:
+            raise ValueError('Missing curated sources')
+        urls = set()
+        for source in row['sources']:
+            if (not isinstance(source, dict) or
+                any(not isinstance(source.get(field), str) or not source[field].strip()
+                    for field in ('provider', 'scope', 'access', 'url'))):
+                raise ValueError('Invalid curated source')
+            url = urlsplit(source['url'])
+            if (url.scheme != 'https' or not url.hostname or url.username or url.password
+                    or source['access'] not in access or source['url'] in urls):
+                raise ValueError('Invalid or duplicate curated URL or access label')
+            urls.add(source['url'])
+    return rows
+
+
+def publish(catalog, out=Path('dist'), root=Path(__file__).resolve().parent):
+    curated = read_curated(root)
+    out.mkdir(exist_ok=True, parents=True)
+    (out / 'videos.json').write_text(json.dumps(catalog, ensure_ascii=False), encoding='utf-8')
+    page = (root / 'index.html').read_text(encoding='utf-8')
+    (out / 'index.html').write_text(page.replace('const libraryMode=false', 'const libraryMode=true'), encoding='utf-8')
+    (out / 'channels.html').write_text((root / 'channels.html').read_text(encoding='utf-8'), encoding='utf-8')
+    (out / 'curated.json').write_text(json.dumps(curated, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+
 if __name__ == '__main__':
     lines = Path('keywords.txt').read_text(encoding='utf-8').splitlines()
     words = list(dict.fromkeys(line.strip() for line in lines if line.strip()))
@@ -42,8 +88,4 @@ if __name__ == '__main__':
     except (OSError, ValueError, KeyError, TypeError) as error:
         print('Previous catalog unavailable:', error)
     catalog = collect(words, previous)
-    out = Path('dist')
-    out.mkdir(exist_ok=True)
-    (out / 'videos.json').write_text(json.dumps(catalog, ensure_ascii=False), encoding='utf-8')
-    page = Path('index.html').read_text(encoding='utf-8')
-    (out / 'index.html').write_text(page.replace('const libraryMode=false', 'const libraryMode=true'), encoding='utf-8')
+    publish(catalog)
