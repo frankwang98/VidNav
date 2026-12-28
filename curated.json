@@ -1,0 +1,340 @@
+[
+  {
+    "id": "pearl-harbor",
+    "channel": "film",
+    "kind": "电影",
+    "title": "珍珠港",
+    "subtitle": "Pearl Harbor",
+    "year": 2001,
+    "description": "友情、爱情与战争年代的命运。",
+    "sources": [
+      {
+        "provider": "哔哩哔哩",
+        "access": "会员",
+        "scope": "正片 183 分钟",
+        "url": "https://www.bilibili.com/bangumi/media/md28350227"
+      },
+      {
+        "provider": "Disney+（新加坡）",
+        "access": "会员",
+        "scope": "正片",
+        "url": "https://www.disneyplus.com/zh-sg/browse/entity-2d2d93bd-0358-409e-b0d9-82b3678d9903"
+      }
+    ]
+  },
+  {
+    "id": "shawshank",
+    "channel": "film",
+    "kind": "电影",
+    "title": "肖申克的救赎",
+    "subtitle": "The Shawshank Redemption",
+    "year": 1994,
+    "description": "关于希望、友情与坚持的经典电影。",
+    "sources": [
+      {
+        "provider": "哔哩哔哩",
+        "access": "会员",
+        "scope": "正片 142 分钟",
+        "url": "https://www.bilibili.com/bangumi/media/md28221956"
+      },
+      {
+        "provider": "Netflix（马来西亚）",
+        "access": "会员",
+        "scope": "正片",
+        "url": "https://www.netflix.com/my-en/title/70005379"
+      }
+    ]
+  },
+  {
+    "id": "liangjian",
+    "channel": "film",
+    "kind": "电视剧",
+    "title": "亮剑",
+    "subtitle": "Drawing Sword · 李幼斌版",
+    "year": 2005,
+    "description": "李云龙的传奇人生与军旅故事。",
+    "sources": [
+      {
+        "provider": "央视网",
+        "access": "公开入口",
+        "scope": "26 集版",
+        "url": "https://tv.cctv.com/2012/12/03/VIDA1354512311612143.shtml"
+      },
+      {
+        "provider": "哔哩哔哩",
+        "access": "会员",
+        "scope": "30 集版",
+        "url": "https://www.bilibili.com/bangumi/media/md21448"
+      }
+    ]
+  },
+  {
+    "id": "in-the-name",
+    "channel": "film",
+    "kind": "电视剧",
+    "title": "人民的名义",
+    "subtitle": "In the Name of the People",
+    "year": 2017,
+    "description": "检察官侯亮平的反腐调查。",
+    "sources": [
+      {
+        "provider": "优酷",
+        "access": "会员",
+        "scope": "52 集电视版 · 站内正片搜索",
+        "url": "https://so.youku.com/search/q_%E4%BA%BA%E6%B0%91%E7%9A%84%E5%90%8D%E4%B9%89?searchfrom=5"
+      },
+      {
+        "provider": "爱奇艺国际",
+        "access": "地区限制",
+        "scope": "52 集目录 · 检查时提示地区不可看",
+        "url": "https://www.iq.com/album/%E4%BA%BA%E6%B0%91%E7%9A%84%E5%90%8D%E4%B9%89-2017-19rrh9fkap?lang=zh_cn"
+      }
+    ]
+  },
+  {
+    "id": "yu-zui",
+    "channel": "film",
+    "kind": "电视剧",
+    "title": "余罪",
+    "subtitle": "Yu Zui · 第 1、2 季",
+    "year": 2016,
+    "description": "警校学生走上卧底调查之路。",
+    "sources": [
+      {
+        "provider": "爱奇艺国际",
+        "access": "地区限制",
+        "scope": "第 1 季第 1 集／选集",
+        "url": "https://www.iq.com/play/%E4%BD%99%E7%BD%AA%E7%AC%AC1%E5%AD%A3-%E7%AC%AC1%E9%9B%86-19rrlsltj4?lang=zh_cn"
+      },
+      {
+        "provider": "爱奇艺国际",
+        "access": "地区限制",
+        "scope": "第 2 季第 1 集／选集",
+        "url": "https://www.iq.com/play/%E4%BD%99%E7%BD%AA-%E7%AC%AC2%E5%AD%A3-%E7%AC%AC1%E9%9B%86-19rrle456g?lang=zh_cn"
+      }
+    ]
+  },
+  {
+    "id": "spring",
+    "channel": "film",
+    "kind": "电视剧",
+    "title": "春风十里不如你",
+    "subtitle": "Shall I Compare You to a Spring Day",
+    "year": 2017,
+    "description": "医学院青春、爱情与成长。",
+    "sources": [
+      {
+        "provider": "YouTube · 优酷官方",
+        "access": "公开入口",
+        "scope": "第 1 集完整版",
+        "url": "https://www.youtube.com/watch?v=pxOtP_Ghlqg"
+      },
+      {
+        "provider": "优酷",
+        "access": "部分会员",
+        "scope": "40 集选集",
+        "url": "https://v.youku.com/v_show/id_XMjkwMDE4NDQyNA%3D%3D.html?scm=20140719.apircmd.298496.video_XMjkwMDE4NDQyNA%3D%3D"
+      }
+    ]
+  },
+  {
+    "id": "home-with-kids",
+    "channel": "film",
+    "kind": "电视剧",
+    "title": "家有儿女",
+    "subtitle": "Home with Kids",
+    "year": 2005,
+    "description": "重组家庭的温暖日常与情景喜剧。",
+    "sources": [
+      {
+        "provider": "央视网",
+        "access": "公开入口",
+        "scope": "第一部选集",
+        "url": "https://tv.cctv.com/2016/05/19/VIDAxENJbzJHNza1PjpI87HL160519.shtml"
+      },
+      {
+        "provider": "央视网",
+        "access": "公开入口",
+        "scope": "第二部选集",
+        "url": "https://tv.cctv.com/2016/05/19/VIDAhcuuioDX1ucKohsdujCK160519.shtml"
+      },
+      {
+        "provider": "哔哩哔哩",
+        "access": "会员",
+        "scope": "第一部 100 集",
+        "url": "https://www.bilibili.com/bangumi/media/md20117"
+      }
+    ]
+  },
+  {
+    "id": "my-own-swordsman",
+    "channel": "film",
+    "kind": "电视剧",
+    "title": "武林外传",
+    "subtitle": "My Own Swordsman · 电视剧版",
+    "year": 2006,
+    "description": "同福客栈里的武侠情景喜剧。",
+    "sources": [
+      {
+        "provider": "央视网",
+        "access": "公开入口",
+        "scope": "80 集正片目录",
+        "url": "https://tv.cctv.com/2012/12/03/VIDA1354531513618469.shtml"
+      }
+    ]
+  },
+  {
+    "id": "cooking-squad",
+    "channel": "film",
+    "kind": "电视剧",
+    "title": "炊事班的故事",
+    "subtitle": "Stories of an Army Cookhouse",
+    "year": 2002,
+    "description": "基层炊事班的生活喜剧。",
+    "sources": [
+      {
+        "provider": "央视频",
+        "access": "公开入口",
+        "scope": "第一部第 1 集",
+        "url": "https://w.yangshipin.cn/video?channel=txsp_quanwangsou&type=0&vid=n0000401egh"
+      },
+      {
+        "provider": "央视网",
+        "access": "公开入口",
+        "scope": "第二部选集",
+        "url": "https://tv.cctv.com/2012/11/27/VIDA1353995345951660.shtml"
+      }
+    ]
+  },
+  {
+    "id": "liang-lin",
+    "channel": "learn",
+    "kind": "纪录片",
+    "title": "梁思成与林徽因",
+    "subtitle": "建筑 · 人物",
+    "year": 2010,
+    "description": "两位学者的建筑研究与人生。",
+    "sources": [
+      {
+        "provider": "央视网",
+        "access": "公开入口",
+        "scope": "8 集正片目录",
+        "url": "https://jishi.cntv.cn/2015/04/29/VIDA1430298863187571.shtml"
+      }
+    ]
+  },
+  {
+    "id": "century-cars",
+    "channel": "learn",
+    "kind": "纪录片",
+    "title": "汽车百年",
+    "subtitle": "工业史 · 汽车",
+    "year": 2011,
+    "description": "汽车技术如何改变社会和生活方式。",
+    "sources": [
+      {
+        "provider": "央视网",
+        "access": "公开入口",
+        "scope": "第 1 集",
+        "url": "https://tv.cctv.com/2014/04/22/VIDE1398129605845159.shtml"
+      },
+      {
+        "provider": "央视网",
+        "access": "公开入口",
+        "scope": "第 2 集",
+        "url": "https://tv.cctv.com/2014/04/23/VIDE1398222362453304.shtml"
+      },
+      {
+        "provider": "YouTube · CCTV纪录",
+        "access": "公开入口",
+        "scope": "第 10 集",
+        "url": "https://www.youtube.com/watch?v=asGt3aY-630"
+      },
+      {
+        "provider": "爱奇艺国际",
+        "access": "地区限制",
+        "scope": "第一季 12 集目录 · 检查时提示地区不可看",
+        "url": "https://www.iq.com/album/%E6%B1%BD%E8%BD%A6%E7%99%BE%E5%B9%B4-%E7%AC%AC%E4%B8%80%E5%AD%A3-2012-19rrk2k2qh?lang=zh_cn"
+      }
+    ]
+  },
+  {
+    "id": "great-powers",
+    "channel": "learn",
+    "kind": "纪录片",
+    "title": "大国崛起",
+    "subtitle": "世界史 · 社会发展",
+    "year": 2006,
+    "description": "考察近代世界大国兴衰与现代化历程。",
+    "sources": [
+      {
+        "provider": "央视网",
+        "access": "公开入口",
+        "scope": "12 集正片目录",
+        "url": "https://jishi.cntv.cn/2015/04/24/VIDA1429839178145393.shtml"
+      },
+      {
+        "provider": "YouTube · CCTV纪录",
+        "access": "公开入口",
+        "scope": "第 1 集",
+        "url": "https://www.youtube.com/watch?v=1uRGJ1-LQqI"
+      },
+      {
+        "provider": "哔哩哔哩",
+        "access": "会员状态以平台为准",
+        "scope": "12 集选集",
+        "url": "https://www.bilibili.com/bangumi/media/md28233889"
+      }
+    ]
+  },
+  {
+    "id": "great-industry",
+    "channel": "learn",
+    "kind": "纪录片",
+    "title": "大国重器",
+    "subtitle": "制造业 · 工程",
+    "year": 2013,
+    "description": "中国装备制造业的发展与创新。",
+    "sources": [
+      {
+        "provider": "央视网",
+        "access": "公开入口",
+        "scope": "第一季 6 集",
+        "url": "https://jingji.cntv.cn/special/daguozhongqi/index.shtml"
+      }
+    ]
+  },
+  {
+    "id": "the-gun",
+    "channel": "learn",
+    "kind": "纪录片",
+    "title": "枪",
+    "subtitle": "军事历史",
+    "year": 2013,
+    "description": "从历史角度认识战争与科技的关系。",
+    "sources": [
+      {
+        "provider": "央视网",
+        "access": "公开入口",
+        "scope": "5 集纪录片目录",
+        "url": "https://jishi.cntv.cn/2015/04/24/VIDA1429845163884455.shtml"
+      }
+    ]
+  },
+  {
+    "id": "vibeenglish",
+    "channel": "learn",
+    "kind": "英语频道",
+    "title": "VibeEnglish",
+    "subtitle": "日常情境 · 听力与口语",
+    "description": "生活英语表达、听力和跟读练习。",
+    "sources": [
+      {
+        "provider": "YouTube",
+        "access": "公开入口",
+        "scope": "频道全部视频",
+        "url": "https://www.youtube.com/channel/UC7Fo66To6Zsc2wLHOYMulxA"
+      }
+    ]
+  }
+]

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VidNav · 精选频道</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--bg:#f7f8fc;--fg:#191c32;--panel:#fff;--muted:#62677b;--line:#e3e5ef;--accent:#5546ce;--soft:#eeeaff;--wash:#8087ab1c}
+html[data-theme=dark]{color-scheme:dark;--bg:#111521;--fg:#ecedff;--panel:#1d2233;--muted:#b9c1db;--line:#363d54;--accent:#b9afff;--soft:#39345c;--wash:#8087ab26}
+html{background:var(--bg);color:var(--fg)}
+body{margin:0 auto;padding:0 4% 36px;max-width:1512px;font:15px/1.5 system-ui,sans-serif}
+header{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.brand{display:inline-flex;align-items:center;gap:10px;font:bold 24px system-ui;letter-spacing:-1px;text-decoration:none;color:inherit}
+.logo{width:36px;line-height:36px;border-radius:11px;background:#6146ed;color:white;text-align:center;font-size:17px}
+nav,.switch,.filters{display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding:4px;background:var(--wash);border-radius:12px;width:fit-content}
+nav{margin-left:auto}
+button,input{font:inherit;color:inherit}
+nav a,.switch button,.filters button{border:0;border-radius:8px;padding:7px 12px;background:transparent;color:inherit;text-decoration:none;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap}
+:where(nav a,.switch button,.filters button):hover{background:var(--soft)}
+nav [aria-current=page],button[aria-pressed=true]{background:#5546ce;color:white}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:22px 0 13px}
+h1{font-size:26px;letter-spacing:-.5px;line-height:1.25;margin:0 0 4px}
+.heading p,.note,#status{color:var(--muted);font-size:13px;margin:0}
+.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.controls input{flex:1;min-width:170px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+article{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0;box-shadow:0 2px 8px #1d223309}
+article:hover{border-color:var(--accent)}
+.card-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.icon{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--soft);color:var(--accent);font-size:21px;flex:none}
+.info{min-width:0}
+.kind{font-size:12px;font-weight:650;color:var(--accent)}
+h2{font-size:18px;line-height:1.3;margin:1px 0;overflow-wrap:anywhere}
+.subtitle{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.desc{margin:3px 0 13px;font-size:13px;color:var(--muted)}
+.sources{display:grid;gap:6px;margin-top:auto}
+.source{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:9px 10px;border:1px solid var(--line);border-radius:9px;color:inherit;text-decoration:none;min-width:0}
+.source:hover{border-color:var(--accent);background:var(--soft)}
+.source strong{font-size:13px;display:block;overflow-wrap:anywhere}
+.source small{display:block;color:var(--muted);font-size:11px;overflow-wrap:anywhere}
+.badge{font-size:11px;color:var(--muted);text-align:right;max-width:95px;line-height:1.35;overflow-wrap:anywhere}
+.badge.public{color:#087c69;font-weight:650}
+[data-theme=dark] .badge.public{color:#71d9c3}
+.note{margin-top:18px;line-height:1.6}
+@media(max-width:950px){main{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){header{gap:8px}nav{order:3;margin:0;width:100%;justify-content:space-between;flex-wrap:nowrap}nav a{font-size:13px;padding:8px 9px}.switch{margin-left:auto}.switch button{padding:7px 8px;font-size:12px}main{grid-template-columns:1fr}.heading{margin-top:18px}h1{font-size:23px}.controls input{min-width:0;width:100%;flex-basis:100%}article{padding:14px}}
+</style>
+<header>
+<a class="brand" href="./"><span class="logo">▶</span>VidNav</a>
+<nav aria-label="频道"><a href="./">视频搜索</a><a data-channel="film" href="./channels.html?channel=film">电影剧集</a><a data-channel="learn" href="./channels.html?channel=learn">学习纪录</a></nav>
+<div class="switch" role="group" aria-label="外观"><button type="button" data-theme-choice="light">☀ 白天</button><button type="button" data-theme-choice="dark">☾ 黑夜</button><button type="button" data-theme-choice="system">系统</button></div>
+</header>
+<div class="heading"><div><h1 id="title"></h1><p>人工精选 · 原站观看 · 手动更新</p></div><span id="status" role="status">正在加载…</span></div>
+<div class="controls"><div class="filters" aria-label="类型筛选" role="group"></div><input id="query" type="search" aria-label="筛选当前频道" placeholder="搜索片名、类型或年份"></div>
+<main aria-label="精选资源"></main>
+<p class="note">公开入口优先，未确认实际播放的链接不标为免费。实际可看内容、会员要求和地区版权以原站为准。VidNav 只提供正版原站入口，不托管或转播影视内容。</p>
+<script>
+const config={film:{title:'电影剧集',kinds:['电影','电视剧']},learn:{title:'学习纪录',kinds:['纪录片','英语频道']}}
+const requested=new URLSearchParams(location.search).get('channel')
+const channel=Object.hasOwn(config,requested)?requested:'film'
+const selected=config[channel]
+const $=s=>document.querySelector(s)
+$('#title').textContent=selected.title
+document.title='VidNav · '+selected.title
+document.querySelector('[data-channel="'+channel+'"]').setAttribute('aria-current','page')
+const system=matchMedia('(prefers-color-scheme: dark)')
+let theme='system'
+function applyTheme(value){
+ theme=['light','dark','system'].includes(value)?value:'system'
+ document.documentElement.dataset.theme=theme==='system'?(system.matches?'dark':'light'):theme
+ document.querySelectorAll('[data-theme-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeChoice===theme)))
+}
+try{theme=localStorage.getItem('fw.theme')}catch{}
+applyTheme(theme)
+document.querySelectorAll('[data-theme-choice]').forEach(b=>b.onclick=()=>{applyTheme(b.dataset.themeChoice);try{localStorage.setItem('fw.theme',theme)}catch{}})
+system.addEventListener('change',()=>applyTheme(theme))
+window.addEventListener('storage',e=>{if(e.key==='fw.theme')applyTheme(e.newValue)})
+function element(parent,tag,text,className){
+ const el=document.createElement(tag);if(text)el.textContent=text;if(className)el.className=className;parent.append(el);return el
+}
+let records=[],kind='全部',loaded=false,failed=false
+const icons={'电影':'◉','电视剧':'▣','纪录片':'◇','英语频道':'Aa'}
+const filters=$('.filters')
+for(const k of ['全部',...selected.kinds]){
+ const b=element(filters,'button',k)
+ b.type='button'
+ b.dataset.kind=k
+ b.onclick=()=>{kind=k;render()}
+}
+function render(){
+ filters.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.kind===kind)))
+ const container=$('main')
+ container.replaceChildren()
+ const term=$('#query').value.trim().toLowerCase()
+ const matches=records.filter(r=>r.channel===channel&&(kind==='全部'||r.kind===kind)&&[r.title,r.subtitle,r.kind,r.year,r.description].join(' ').toLowerCase().includes(term))
+ $('#status').textContent=failed?'资源加载失败，请刷新重试':loaded?matches.length+' 条资源':'正在加载…'
+ if(loaded&&!matches.length)element(container,'p','没有匹配的资源。')
+ for(const r of matches){
+  const card=element(container,'article')
+  card.dataset.id=r.id
+  const top=element(card,'div',null,'card-top')
+  element(top,'div',icons[r.kind]||'▶','icon').setAttribute('aria-hidden','true')
+  const info=element(top,'div',null,'info')
+  element(info,'div',[r.kind,r.year].filter(Boolean).join(' · '),'kind')
+  element(info,'h2',r.title);element(info,'div',r.subtitle,'subtitle')
+  element(card,'p',r.description,'desc')
+  const sources=element(card,'div',null,'sources')
+  for(const s of r.sources){
+   let url;try{url=new URL(s.url);if(url.protocol!=='https:')continue}catch{continue}
+   const a=element(sources,'a',null,'source')
+   a.href=url.href;a.target='_blank';a.rel='noopener noreferrer'
+   const details=element(a,'div')
+   element(details,'strong',s.provider+' ↗')
+   element(details,'small',s.scope)
+   element(a,'span',s.access,'badge'+(s.access==='公开入口'?' public':''))
+  }
+ }
+}
+$('#query').addEventListener('input',render)
+render()
+fetch('./curated.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(r=>{if(!Array.isArray(r))throw Error();records=r;loaded=true;render()}).catch(()=>{failed=true;render()})
+</script>
+</html>
