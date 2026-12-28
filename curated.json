@@ -336,5 +336,78 @@
         "url": "https://www.youtube.com/channel/UC7Fo66To6Zsc2wLHOYMulxA"
       }
     ]
+  },
+  {
+    "id": "thinking-game",
+    "channel": "learn",
+    "kind": "纪录片",
+    "title": "思考游戏",
+    "subtitle": "The Thinking Game · 人工智能",
+    "description": "跟随 Google DeepMind 的研究团队，了解从人工智能探索到 AlphaFold 突破的过程。",
+    "sources": [
+      {
+        "provider": "YouTube · Google DeepMind",
+        "access": "公开入口",
+        "scope": "免费完整版",
+        "url": "https://www.youtube.com/watch?v=d95J8yzvjbQ"
+      }
+    ]
+  },
+  {
+    "id": "power-of-corporations",
+    "channel": "learn",
+    "kind": "纪录片",
+    "title": "公司的力量",
+    "subtitle": "商业 · 经济史",
+    "year": 2010,
+    "description": "从公司的诞生、市场演进和组织创新理解现代商业社会。",
+    "sources": [
+      {
+        "provider": "哔哩哔哩",
+        "access": "会员",
+        "scope": "10 集正版选集",
+        "url": "https://www.bilibili.com/bangumi/media/md28233878"
+      },
+      {
+        "provider": "央视网",
+        "access": "公开入口",
+        "scope": "专题介绍 · 正片播放未确认",
+        "url": "https://jishi.cntv.cn/program/gongsideliliang/shouye/index.shtml"
+      }
+    ]
+  },
+  {
+    "id": "super-engineering",
+    "channel": "learn",
+    "kind": "纪录片",
+    "title": "超级工程",
+    "subtitle": "基础设施 · 工程",
+    "year": 2012,
+    "description": "观察跨海大桥、地铁、风机等复杂工程如何建设。",
+    "sources": [
+      {
+        "provider": "央视网",
+        "access": "公开入口",
+        "scope": "第一季 5 集选集",
+        "url": "https://tv.cctv.com/2014/11/03/VIDA1415000730892868.shtml"
+      }
+    ]
+  },
+  {
+    "id": "secret-life-of-machines",
+    "channel": "learn",
+    "kind": "纪录片",
+    "title": "机器的秘密",
+    "subtitle": "The Secret Life of Machines · 机械工程",
+    "year": 1988,
+    "description": "Tim Hunkin 用实践演示汽车、家电、电梯等日常机器的历史与原理。",
+    "sources": [
+      {
+        "provider": "Tim Hunkin 作者官网",
+        "access": "公开入口",
+        "scope": "三季视频目录 · 英语",
+        "url": "https://www.timhunkin.com/a243_Secret-Life-of-Machines-intro.htm"
+      }
+    ]
   }
 ]
