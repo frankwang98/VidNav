@@ -62,47 +62,52 @@ footer button{margin-left:auto;padding:4px 0}
 @media(max-width:620px){header{gap:7px;font-size:20px}.heading{margin:20px 0 12px}h1{font-size:21px}#topics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#topics button{font-size:14px;padding:10px}nav button{padding:6px}nav{margin-top:20px}form{gap:4px;padding:8px}main{gap:14px}header{flex-wrap:wrap}#board{order:3;flex-basis:100%;max-width:none;margin-top:6px}form{width:calc(100% - 124px)}form svg{display:none}#more{padding:0 3px}}
 @media(max-width:540px){main{grid-template-columns:1fr}}
 
-.nav-pair,.search-modes{display:flex;align-items:center;gap:4px;padding:4px;background:#8087ab1c;border-radius:14px;width:fit-content}
-.nav-pair a,.search-modes button{font:600 13px/1.4 system-ui;color:inherit;background:none;padding:7px 14px;border:none;border-radius:10px;text-decoration:none;cursor:pointer}
-.nav-pair a:hover,.search-modes button:hover{background:#8087ab26}
-.nav-pair a[aria-current],.search-modes button[aria-pressed=true]{background:#5546ce;color:white;box-shadow:0 2px 6px #39259d26}
-@media(max-width:420px){.search-modes button,.nav-pair a{padding:7px 10px}}
-
-#theme-switch{display:flex;gap:2px;border-radius:14px;padding:4px;background:#8087ab1c}
-#theme-switch button{padding:7px 10px;border-radius:10px;cursor:pointer;font:600 13px/1.4 system-ui;white-space:nowrap}
-#theme-switch button[aria-pressed=true]{background:#5546ce;color:white}
-@media(max-width:440px){#theme-switch button{padding:7px 6px}.nav-pair a{padding:7px 6px}}
-#catalog-date{margin-left:auto}
-#channels{display:flex;flex-wrap:wrap;gap:4px;padding:4px;margin-top:13px;width:fit-content;max-width:100%;border-radius:12px;background:#8087ab1c}
-#channels a{padding:7px 12px;border-radius:8px;font-size:14px;font-weight:600;white-space:nowrap}
-#channels a:hover{background:#8087ab26}
-#channels a[aria-current=page]{background:#5546ce;color:white}
-@media(max-width:420px){#channels a{font-size:13px;padding:7px 8px}}
 html[data-theme=dark]{color-scheme:dark;background:#111521}
 [data-theme=dark] body{background:#111521;color:#ecedff}
 [data-theme=dark] :is(article,form,#sources,#topics button:not([aria-pressed=true]),select){background:#1d2233;border-color:#363d54;color:#ecedff}
 [data-theme=dark] input::placeholder{color:#b9c1db}
 [data-theme=dark] input{color:white}
-[data-theme=dark] :is(small,#status,footer,#catalog-date){color:#b9c1db!important}
+[data-theme=dark] :is(small,#status,footer){color:#b9c1db!important}
 [data-theme=dark] :is(#suggest,form button,footer strong){color:#bbaeff}
 [data-theme=dark] nav [aria-pressed=true]{background:#5546ce}
 [data-theme=dark] header{border-color:#363d54}
+
+
+.site-header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--header-line,#e3e5ef);font:inherit;letter-spacing:normal}
+.site-identity,.header-actions{display:flex;align-items:center;gap:10px;min-width:0}
+.site-brand{display:inline-flex;align-items:center;gap:8px;flex:none;font:750 22px/1 system-ui;letter-spacing:-.7px;color:inherit;text-decoration:none}
+.site-header .logo{display:inline-grid;place-items:center;width:34px;height:34px;line-height:1;font-size:16px;flex:none}
+.site-products,.site-channels,.site-theme{display:flex;align-items:center;gap:2px;padding:3px;background:#8087ab1c;border-radius:10px;white-space:nowrap}
+.site-products a,.site-channels a,.site-theme button{border:0;padding:6px 9px;border-radius:7px;font:600 13px/1.4 system-ui;letter-spacing:normal;color:inherit;background:none;text-decoration:none;white-space:nowrap;cursor:pointer}
+.site-products a:hover,.site-channels a:hover,.site-theme button:hover{background:#8087ab26}
+.site-products a[aria-current=page],.site-channels a[aria-current=page],.site-theme button[aria-pressed=true]{background:#5546ce;color:#fff}
+.header-actions{margin-left:auto;justify-content:flex-end;flex-wrap:wrap;gap:8px}
+.site-header a:focus-visible,.site-header button:focus-visible{outline:2px solid #8877ee;outline-offset:2px}
+[data-theme=dark] .site-header{--header-line:#363d54}
+@media(max-width:760px){.site-header{gap:8px;padding:10px 0}.site-identity{width:100%;justify-content:space-between}.header-actions{width:100%;justify-content:space-between;gap:6px;margin-left:0}.site-brand{font-size:21px}}
+@media(max-width:440px){.site-brand{font-size:20px}.site-header .logo{width:30px;height:30px}.site-products a,.site-channels a,.site-theme button{font-size:12px;padding:6px 6px}.site-channels,.site-theme{gap:1px;padding:2px}.site-theme{margin-left:auto}}
+
+#board{flex:1 1 100px;max-width:250px;min-width:0;height:32px;margin:0 auto;font-size:13px;letter-spacing:3px}
+#board span{min-width:0}
+.content-heading{margin:20px 0 12px;gap:16px;align-items:center}
+.heading-label{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.content-heading form{width:min(52%,500px);min-width:0;margin-left:auto}
+@media(max-width:1120px){#board{order:3;flex:1 1 100%;max-width:none;height:25px;margin:0}}
+@media(max-width:760px){.content-heading{flex-wrap:wrap;gap:9px;margin-top:14px}.heading-label{width:100%}.content-heading form{width:100%;margin:0}.content-heading form svg{display:block}#board{margin:0}}
+@media(max-width:440px){.site-header{gap:6px;padding:8px 0}#board{height:20px}.content-heading h1{font-size:20px}#suggest{font-size:12px}.content-heading form{padding:8px 10px}}
 </style>
-<header><span class="logo">▶</span>VidNav<small>跨平台视频搜索</small>
+<header class="site-header">
+<div class="site-identity"><a class="site-brand" href="./"><span class="logo" aria-hidden="true">▶</span>VidNav</a><div class="site-products" role="group" aria-label="产品"><a href="https://frankwang98.asia/webnav/">WebNav</a><a href="./" aria-current="page">VidNav</a></div></div>
 <button id="board" aria-label="广告位招租，暂停滚动" aria-pressed="false"><span>广告位招租</span></button>
+<div class="header-actions">
+<div class="site-channels" id="channels" role="navigation" aria-label="频道"><a href="./" aria-current="page">视频搜索</a><a data-channel="film" href="./channels.html?channel=film">电影剧集</a><a data-channel="learn" href="./channels.html?channel=learn">学习纪录</a></div>
+<div class="site-theme" id="theme-switch" role="group" aria-label="外观"><button type="button" data-choice="light">☀ 白天</button><button type="button" data-choice="dark">☾ 黑夜</button><button type="button" data-choice="system">系统</button></div>
+</div></header>
+<div class="heading content-heading"><div class="heading-label"><h1>浏览主题</h1><a id="suggest" target="_blank" rel="noopener noreferrer" href="https://github.com/frankwang98/VidNav/issues/new?title=建议关键词%EF%BC%9A">＋ 建议关键词 ↗</a></div>
 <form><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="8" r="6"/><path d="M13 13L19 19"/></svg>
 <input type="search" aria-label="视频关键词" required maxlength="120" value="自动驾驶" placeholder="输入视频关键词"><button>搜索</button>
 <button id="more" type="button" aria-controls="sources" aria-expanded="false">原站 ▾</button>
-<div id="sources" hidden></div></form></header>
-<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:16px;font-size:13px">
-<div class="nav-pair" role="group" aria-label="产品"><a href="https://frankwang98.asia/webnav/">WebNav</a><a aria-current="page" href="./">VidNav</a></div><div id="theme-switch" role="group" aria-label="外观">
-<button type="button" data-choice="light">☀ 白天</button>
-<button type="button" data-choice="dark">☾ 黑夜</button>
-<button type="button" data-choice="system">系统</button>
-</div>
-<time id="catalog-date" style="color:#566079"></time></div>
-<div id="channels" role="navigation" aria-label="频道"><a href="./" aria-current="page">视频搜索</a><a href="./channels.html?channel=film">电影剧集</a><a href="./channels.html?channel=learn">学习纪录</a></div>
-<div class="heading"><h1>浏览主题</h1><a id="suggest" target="_blank" rel="noopener noreferrer" href="https://github.com/frankwang98/VidNav/issues/new?title=建议关键词%EF%BC%9A">＋ 建议关键词 ↗</a></div>
+<div id="sources" hidden></div></form></div>
 <div id="topics"></div>
 
 <nav aria-label="平台筛选"></nav>
@@ -314,18 +319,11 @@ async function loadLibrary(){
  $('input').value=(new URLSearchParams(location.hash.slice(1)).get('q')||'').slice(0,120)
  $('input').required=false
  $('input').placeholder='筛选视频库'
- $('small').textContent='跨平台视频库 · 每日更新'
  render()
  try{
   const response=await fetch('./videos.json',{cache:'no-cache'})
   if(!response.ok) throw Error()
   catalog=await response.json()
-  const updated=new Date(catalog.updated)
-  if(Number.isFinite(updated.getTime())){
-   const stamp=$('#catalog-date')
-   stamp.dateTime=updated.toISOString()
-   stamp.textContent='视频库更新于 '+updated.toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})+' 北京时间'
-  }
   const counts=new Map(),all=new Set()
   for(const [word,sources] of Object.entries(catalog.topics)){
    const ids=Object.entries(sources).flatMap(([site,source])=>source.items.map(item=>site+item.id))

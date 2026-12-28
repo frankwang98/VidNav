@@ -10,6 +10,21 @@ from playwright.sync_api import sync_playwright, expect
 from collect import publish, read_curated
 
 
+def verify_header(page, width):
+    header = page.locator('header.site-header')
+    expect(header.get_by_role('link', name='WebNav', exact=True)).to_have_attribute('href', 'https://frankwang98.asia/webnav/')
+    expect(header.get_by_role('link', name='VidNav', exact=True).last).to_be_visible()
+    for name in ('视频搜索', '电影剧集', '学习纪录'):
+        expect(header.get_by_role('link', name=name)).to_be_visible()
+    for name in ('白天', '黑夜', '系统'):
+        expect(header.get_by_role('button', name=name)).to_be_visible()
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
+    assert header.bounding_box()['height'] < 160, (width, header.bounding_box())
+    if width >= 1200:
+        assert header.locator('.site-channels').bounding_box()['x'] > width / 2
+        assert header.locator('.site-theme').bounding_box()['x'] > header.locator('.site-channels').bounding_box()['x']
+
+
 def verify():
     rows = read_curated()
     fixture = {
@@ -31,10 +46,17 @@ def verify():
                     errors = []
                     page.on('pageerror', lambda e: errors.append(str(e)))
                     page.route('https://**/*', lambda route: route.abort())
+                    page.route('https://i.ytimg.com/vi/PLl99DlL6b4/hqdefault.jpg', lambda route: route.fulfill(
+                        status=200, content_type='image/svg+xml',
+                        body='<svg xmlns="http://www.w3.org/2000/svg" width="160" height="90"><rect width="160" height="90" fill="blue"/></svg>'))
                     page.goto(base + '#q=ROS2')
                     expect(page.locator('main article')).to_have_count(1)
+                    verify_header(page, width)
+                    assert page.locator('.content-heading form').count() == 1
+                    assert page.locator('header form').count() == 0
                     expect(page.locator('main article')).to_contain_text('ROS2 demo')
                     page.get_by_role('link', name='电影剧集').click()
+                    verify_header(page, width)
                     expect(page.locator('h1')).to_have_text('电影剧集')
                     expect(page.locator('main article')).to_have_count(sum(r['channel'] == 'film' for r in rows))
                     expect(page.get_by_role('link', name='电影剧集')).to_have_attribute('aria-current', 'page')
@@ -43,15 +65,20 @@ def verify():
                     page.get_by_role('searchbox').fill('肖申克')
                     expect(page.locator('main article')).to_have_count(1)
                     expect(page.locator('main article')).to_contain_text('肖申克的救赎')
+                    expect(page.locator('main article .featured-cover img.loaded')).to_be_visible()
+                    expect(page.locator('main article .featured-cover')).to_have_attribute('target','_blank')
                     expect(page.locator('main article a').first).to_have_attribute('target','_blank')
                     page.get_by_role('searchbox').fill('不存在')
                     expect(page.locator('main article')).to_have_count(0)
                     page.get_by_role('link', name='学习纪录').click()
+                    verify_header(page, width)
                     expect(page.locator('h1')).to_have_text('学习纪录')
                     expect(page.locator('main article')).to_have_count(sum(r['channel'] == 'learn' for r in rows))
                     page.get_by_role('button', name='英语频道', exact=True).click()
                     expect(page.locator('main article')).to_have_count(1)
                     expect(page.locator('main article')).to_contain_text('VibeEnglish')
+                    expect(page.locator('main article .featured-cover .cover-fallback')).to_be_visible()
+                    expect(page.locator('main article .featured-cover img')).to_have_count(0)
                     page.get_by_role('button', name='黑夜').click()
                     expect(page.locator('html')).to_have_attribute('data-theme','dark')
                     page.get_by_role('button', name='全部', exact=True).click()
