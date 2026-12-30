@@ -86,13 +86,13 @@
       {
         "provider": "优酷",
         "access": "会员",
-        "scope": "52 集电视版 · 站内正片搜索",
+        "scope": "52 集电视版 · 选集搜索",
         "url": "https://so.youku.com/search/q_%E4%BA%BA%E6%B0%91%E7%9A%84%E5%90%8D%E4%B9%89?searchfrom=5"
       },
       {
         "provider": "爱奇艺国际",
         "access": "地区限制",
-        "scope": "52 集目录 · 检查时提示地区不可看",
+        "scope": "52 集目录",
         "url": "https://www.iq.com/album/%E4%BA%BA%E6%B0%91%E7%9A%84%E5%90%8D%E4%B9%89-2017-19rrh9fkap?lang=zh_cn"
       }
     ],
@@ -111,14 +111,14 @@
       {
         "provider": "爱奇艺国际",
         "access": "地区限制",
-        "scope": "第 1 季第 1 集／选集",
-        "url": "https://www.iq.com/play/%E4%BD%99%E7%BD%AA%E7%AC%AC1%E5%AD%A3-%E7%AC%AC1%E9%9B%86-19rrlsltj4?lang=zh_cn"
+        "scope": "第 1 季 · 12 集目录",
+        "url": "https://www.iq.com/album/%E4%BD%99%E7%BD%AA%E7%AC%AC1%E5%AD%A3-2016-19rrhalsbx?lang=zh_cn"
       },
       {
         "provider": "爱奇艺国际",
         "access": "地区限制",
-        "scope": "第 2 季第 1 集／选集",
-        "url": "https://www.iq.com/play/%E4%BD%99%E7%BD%AA-%E7%AC%AC2%E5%AD%A3-%E7%AC%AC1%E9%9B%86-19rrle456g?lang=zh_cn"
+        "scope": "第 2 季 · 12 集目录",
+        "url": "https://www.iq.com/album/%E4%BD%99%E7%BD%AA%E7%AC%AC2%E5%AD%A3-2016-19rrhal3fp?lang=zh_cn"
       }
     ],
     "cover": "https://m.media-amazon.com/images/M/MV5BMmYxNjhjOTctMjIwMC00ZTNiLWJlZTktZjZiMGNhYjA2YTgzXkEyXkFqcGc%40._V1_FMjpg_UX1000_.jpg",
@@ -135,9 +135,9 @@
     "sources": [
       {
         "provider": "YouTube · 优酷官方",
-        "access": "公开入口",
-        "scope": "第 1 集完整版",
-        "url": "https://www.youtube.com/watch?v=pxOtP_Ghlqg"
+        "access": "待核实",
+        "scope": "播放列表 · 集数待核",
+        "url": "https://www.youtube.com/playlist?list=PLIPiKkS-FpK_nzCzHK08FbJauxQHwayBO"
       },
       {
         "provider": "优酷",
@@ -169,12 +169,6 @@
         "access": "公开入口",
         "scope": "第二部选集",
         "url": "https://tv.cctv.com/2016/05/19/VIDAhcuuioDX1ucKohsdujCK160519.shtml"
-      },
-      {
-        "provider": "哔哩哔哩",
-        "access": "会员",
-        "scope": "第一部 100 集",
-        "url": "https://www.bilibili.com/bangumi/media/md20117"
       }
     ],
     "cover": "https://p4.img.cctvpic.com/imagepic/C19082/ibugu/images/img1274170452283180.jpg",
@@ -209,16 +203,16 @@
     "description": "基层炊事班的生活喜剧。",
     "sources": [
       {
-        "provider": "央视频",
-        "access": "公开入口",
-        "scope": "第一部第 1 集",
-        "url": "https://w.yangshipin.cn/video?channel=txsp_quanwangsou&type=0&vid=n0000401egh"
-      },
-      {
         "provider": "央视网",
         "access": "公开入口",
         "scope": "第二部选集",
         "url": "https://tv.cctv.com/2012/11/27/VIDA1353995345951660.shtml"
+      },
+      {
+        "provider": "央视网",
+        "access": "公开入口",
+        "scope": "第三部 31 集选集",
+        "url": "https://tv.cctv.com/2023/05/17/VIDA3XN4A7nVjLifRvGPLe4T230517.shtml"
       }
     ],
     "cover": "https://p3.img.cctvpic.com/imagepic/dianshiju/other/chuishibandegushi/ibugu/images/img1262846575502766.jpg",
@@ -238,12 +232,6 @@
         "access": "公开入口",
         "scope": "30 集播放列表",
         "url": "https://www.youtube.com/playlist?list=PLwEZ9TU8jLG8qEHivbNNjYS4GwL82ebgV"
-      },
-      {
-        "provider": "YouTube · 百纳经典独播剧场",
-        "access": "公开入口",
-        "scope": "第 1 集完整版",
-        "url": "https://www.youtube.com/watch?v=uqfIpRfa18A"
       }
     ],
     "cover": "https://i.ytimg.com/vi/uqfIpRfa18A/hqdefault.jpg",
@@ -280,25 +268,13 @@
       {
         "provider": "央视网",
         "access": "公开入口",
-        "scope": "第 1 集",
-        "url": "https://tv.cctv.com/2014/04/22/VIDE1398129605845159.shtml"
-      },
-      {
-        "provider": "央视网",
-        "access": "公开入口",
-        "scope": "第 2 集",
-        "url": "https://tv.cctv.com/2014/04/23/VIDE1398222362453304.shtml"
-      },
-      {
-        "provider": "YouTube · CCTV纪录",
-        "access": "公开入口",
-        "scope": "第 10 集",
-        "url": "https://www.youtube.com/watch?v=asGt3aY-630"
+        "scope": "第 2 季选集",
+        "url": "https://tv.cctv.com/2017/01/16/VIDASCrsK4AHeyngdle96S5t170116.shtml"
       },
       {
         "provider": "爱奇艺国际",
         "access": "地区限制",
-        "scope": "第一季 12 集目录 · 检查时提示地区不可看",
+        "scope": "第 1 季 · 12 集目录",
         "url": "https://www.iq.com/album/%E6%B1%BD%E8%BD%A6%E7%99%BE%E5%B9%B4-%E7%AC%AC%E4%B8%80%E5%AD%A3-2012-19rrk2k2qh?lang=zh_cn"
       }
     ],
@@ -319,18 +295,6 @@
         "access": "公开入口",
         "scope": "12 集正片目录",
         "url": "https://jishi.cntv.cn/2015/04/24/VIDA1429839178145393.shtml"
-      },
-      {
-        "provider": "YouTube · CCTV纪录",
-        "access": "公开入口",
-        "scope": "第 1 集",
-        "url": "https://www.youtube.com/watch?v=1uRGJ1-LQqI"
-      },
-      {
-        "provider": "哔哩哔哩",
-        "access": "会员状态以平台为准",
-        "scope": "12 集选集",
-        "url": "https://www.bilibili.com/bangumi/media/md28233889"
       }
     ],
     "cover": "https://p3.img.cctvpic.com/imagepic/politics/daguojueqi/ibugu/images/img1263639343362358.jpg",
@@ -400,7 +364,7 @@
     "sources": [
       {
         "provider": "YouTube · Google DeepMind",
-        "access": "公开入口",
+        "access": "免费",
         "scope": "免费完整版",
         "url": "https://www.youtube.com/watch?v=d95J8yzvjbQ"
       }
@@ -422,12 +386,6 @@
         "access": "会员",
         "scope": "10 集正版选集",
         "url": "https://www.bilibili.com/bangumi/media/md28233878"
-      },
-      {
-        "provider": "央视网",
-        "access": "公开入口",
-        "scope": "专题介绍 · 正片播放未确认",
-        "url": "https://jishi.cntv.cn/program/gongsideliliang/shouye/index.shtml"
       }
     ],
     "cover": "https://i0.hdslb.com/bfs/bangumi/image/031d92b4f0409e42e7dc52ec5c1fe75ca46352fa.png",

@@ -34,12 +34,12 @@ article:hover{border-color:var(--accent)}
 h2{font-size:18px;line-height:1.3;margin:1px 0;overflow-wrap:anywhere}
 .subtitle{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
 .desc{margin:3px 0 13px;font-size:13px;color:var(--muted)}
-.sources{display:grid;gap:6px;margin-top:auto}
-.source{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:9px 10px;border:1px solid var(--line);border-radius:9px;color:inherit;text-decoration:none;min-width:0}
+.sources{display:grid;gap:4px;margin-top:auto}
+.source{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;color:inherit;text-decoration:none;min-width:0}
 .source:hover{border-color:var(--accent);background:var(--soft)}
-.source strong{font-size:13px;display:block;overflow-wrap:anywhere}
-.source small{display:block;color:var(--muted);font-size:11px;overflow-wrap:anywhere}
-.badge{font-size:11px;color:var(--muted);text-align:right;max-width:95px;line-height:1.35;overflow-wrap:anywhere}
+.source strong{font-size:12px;line-height:1.35;display:block;overflow-wrap:anywhere}
+.source small{display:block;color:var(--muted);font-size:11px;line-height:1.35;overflow-wrap:anywhere}
+.badge{font-size:11px;color:var(--muted);text-align:right;white-space:nowrap;line-height:1.35}
 .badge.public{color:#087c69;font-weight:650}
 [data-theme=dark] .badge.public{color:#71d9c3}
 .note{margin-top:18px;line-height:1.6}
@@ -86,7 +86,7 @@ article{padding:0;overflow:hidden}
 <div class="heading"><div><h1 id="title"></h1><p>人工精选 · 原站观看 · 手动更新</p></div><span id="status" role="status">正在加载…</span></div>
 <div class="controls"><div class="filters" aria-label="类型筛选" role="group"></div><input id="query" type="search" aria-label="筛选当前频道" placeholder="搜索片名、类型或年份"></div>
 <main aria-label="精选资源"></main>
-<p class="note">公开入口优先，未确认实际播放的链接不标为免费。实际可看内容、会员要求和地区版权以原站为准。VidNav 只提供正版原站入口，不托管或转播影视内容。</p>
+<p class="note">每部作品最多两个入口，优先免费完整资源与选集目录；未确认实际播放的链接不标为免费。实际可看内容、会员要求和地区版权以原站为准。VidNav 只提供正版原站入口，不托管或转播影视内容。</p>
 <script>
 const config={film:{title:'电影剧集',kinds:['电影','电视剧']},learn:{title:'学习纪录',kinds:['纪录片','英语频道']}}
 const requested=new URLSearchParams(location.search).get('channel')
@@ -112,6 +112,13 @@ function element(parent,tag,text,className){
  const el=document.createElement(tag);if(text)el.textContent=text;if(className)el.className=className;parent.append(el);return el
 }
 let records=[],kind='全部',loaded=false,failed=false
+const accessRank={'免费':0,'公开入口':1,'待核实':2,'部分会员':3,'会员':4,'地区限制':5}
+function viewingSources(row){
+ const seen=new Set()
+ return (Array.isArray(row.sources)?row.sources:[]).filter(s=>{
+  try{const u=new URL(s.url);if(u.protocol!=='https:'||seen.has(u.href))return false;seen.add(u.href);return true}catch{return false}
+ }).sort((a,b)=>(accessRank[a.access]??99)-(accessRank[b.access]??99)).slice(0,2)
+}
 const icons={'电影':'◉','电视剧':'▣','纪录片':'◇','英语频道':'Aa'}
 const filters=$('.filters')
 for(const k of ['全部',...selected.kinds]){
@@ -129,13 +136,13 @@ function render(){
  $('#status').textContent=failed?'资源加载失败，请刷新重试':loaded?matches.length+' 条资源':'正在加载…'
  if(loaded&&!matches.length)element(container,'p','没有匹配的资源。')
  for(const r of matches){
+  const choices=viewingSources(r)
   const card=element(container,'article')
   card.dataset.id=r.id
 
   const cover=element(card,'a',null,'featured-cover')
   cover.dataset.kind=r.kind
-  cover.href=r.sources[0].url;cover.target='_blank';cover.rel='noopener noreferrer'
-  cover.setAttribute('aria-label','打开'+r.title+'的首选观看入口')
+  if(choices.length){cover.href=choices[0].url;cover.target='_blank';cover.rel='noopener noreferrer';cover.setAttribute('aria-label','打开'+r.title+'的首选观看入口')}
   const fallback=element(cover,'div',null,'cover-fallback')
   fallback.setAttribute('aria-hidden','true')
   element(fallback,'span',icons[r.kind]||'▶')
@@ -164,14 +171,14 @@ function render(){
   element(info,'h2',r.title);element(info,'div',r.subtitle,'subtitle')
   element(body,'p',r.description,'desc')
   const sources=element(body,'div',null,'sources')
-  for(const s of r.sources){
+  for(const s of choices){
    let url;try{url=new URL(s.url);if(url.protocol!=='https:')continue}catch{continue}
    const a=element(sources,'a',null,'source')
    a.href=url.href;a.target='_blank';a.rel='noopener noreferrer'
    const details=element(a,'div')
    element(details,'strong',s.provider+' ↗')
    element(details,'small',s.scope)
-   element(a,'span',s.access,'badge'+(s.access==='公开入口'?' public':''))
+   element(a,'span',s.access,'badge'+(['免费','公开入口'].includes(s.access)?' public':''))
   }
  }
 }

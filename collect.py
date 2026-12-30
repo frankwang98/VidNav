@@ -1,5 +1,6 @@
 """Build the static VidNav catalog and Pages entry point."""
 import json
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.request import urlopen
@@ -35,7 +36,9 @@ def read_curated(root=Path(__file__).resolve().parent):
     """Validate the manually maintained catalog before publishing it."""
     rows = json.loads((root / 'curated.json').read_text(encoding='utf-8'))
     kinds = {'film': {'电影', '电视剧'}, 'learn': {'纪录片', '英语频道'}}
-    access = {'公开入口', '会员', '部分会员', '地区限制', '会员状态以平台为准'}
+    access_rank = {label: rank for rank, label in enumerate(
+        ('免费', '公开入口', '待核实', '部分会员', '会员', '地区限制'))}
+    episode = re.compile(r'第\s*[\d一二三四五六七八九十百]+\s*集|(?:^|\s)EP\s*\d+\b|单集', re.I)
     if not isinstance(rows, list) or not rows:
         raise ValueError('Expected a nonempty curated list')
     ids = set()
@@ -59,9 +62,11 @@ def read_curated(root=Path(__file__).resolve().parent):
                 if (image_url.scheme != 'https' or not image_url.hostname
                         or image_url.username or image_url.password):
                     raise ValueError('Invalid curated cover URL')
-        if not isinstance(row.get('sources'), list) or not row['sources']:
-            raise ValueError('Missing curated sources')
+        if not isinstance(row.get('sources'), list) or not 1 <= len(row['sources']) <= 2:
+            raise ValueError('Expected one or two curated sources')
         urls = set()
+        provider_scopes = set()
+        last_rank = -1
         for source in row['sources']:
             if (not isinstance(source, dict) or
                 any(not isinstance(source.get(field), str) or not source[field].strip()
@@ -69,8 +74,18 @@ def read_curated(root=Path(__file__).resolve().parent):
                 raise ValueError('Invalid curated source')
             url = urlsplit(source['url'])
             if (url.scheme != 'https' or not url.hostname or url.username or url.password
-                    or source['access'] not in access or source['url'] in urls):
+                    or source['access'] not in access_rank or source['url'] in urls):
                 raise ValueError('Invalid or duplicate curated URL or access label')
+            if episode.search(source['scope']):
+                raise ValueError('Use a title-level or season-level collection, not an individual episode')
+            key = (source['provider'], source['scope'])
+            if key in provider_scopes:
+                raise ValueError('Duplicate viewing scope on the same provider')
+            rank = access_rank[source['access']]
+            if rank < last_rank:
+                raise ValueError('Curated sources must prioritize free and public access')
+            last_rank = rank
+            provider_scopes.add(key)
             urls.add(source['url'])
     return rows
 

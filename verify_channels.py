@@ -25,6 +25,19 @@ def verify_header(page, width):
         assert header.locator('.site-theme').bounding_box()['x'] > header.locator('.site-channels').bounding_box()['x']
 
 
+def verify_sources(page, rows, channel):
+    for row in (r for r in rows if r['channel'] == channel):
+        card = page.locator(f'article[data-id="{row["id"]}"]')
+        choices = card.locator('.source')
+        expect(choices).to_have_count(len(row['sources']))
+        assert 1 <= choices.count() <= 2
+        expected = page.evaluate('(urls) => urls.map(u => new URL(u).href)',
+                                 [s['url'] for s in row['sources']])
+        assert choices.evaluate_all('(els) => els.map(a => a.href)') == expected, row['id']
+        expect(card.locator('.featured-cover')).to_have_attribute('href', row['sources'][0]['url'])
+        assert card.evaluate('(el) => el.scrollWidth <= el.clientWidth + 1'), row['id']
+
+
 def verify():
     rows = read_curated()
     fixture = {
@@ -59,6 +72,7 @@ def verify():
                     verify_header(page, width)
                     expect(page.locator('h1')).to_have_text('电影剧集')
                     expect(page.locator('main article')).to_have_count(sum(r['channel'] == 'film' for r in rows))
+                    verify_sources(page, rows, 'film')
                     expect(page.get_by_role('link', name='电影剧集')).to_have_attribute('aria-current', 'page')
                     page.get_by_role('button', name='电影', exact=True).click()
                     expect(page.locator('main article')).to_have_count(sum(r['kind'] == '电影' for r in rows))
@@ -74,6 +88,7 @@ def verify():
                     verify_header(page, width)
                     expect(page.locator('h1')).to_have_text('学习纪录')
                     expect(page.locator('main article')).to_have_count(sum(r['channel'] == 'learn' for r in rows))
+                    verify_sources(page, rows, 'learn')
                     page.get_by_role('button', name='英语频道', exact=True).click()
                     expect(page.locator('main article')).to_have_count(1)
                     expect(page.locator('main article')).to_contain_text('VibeEnglish')
