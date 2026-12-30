@@ -99,3 +99,34 @@ class CuratedTest(unittest.TestCase):
             (root / 'curated.json').write_text(json.dumps(rows))
             with self.assertRaises(ValueError):
                 read_curated(root)
+
+    def test_source_policy(self):
+        import copy
+        import json
+        import tempfile
+        from pathlib import Path
+        from collect import read_curated
+        rows = read_curated()
+        for row in rows:
+            self.assertLessEqual(len(row['sources']), 2, row['id'])
+        cases = []
+        too_many = copy.deepcopy(rows)
+        too_many[0]['sources'].append(dict(provider='Extra', scope='正片',
+                                           access='会员', url='https://example.com/movie'))
+        cases.append(too_many)
+        episode = copy.deepcopy(rows)
+        episode[0]['sources'][0]['scope'] = '第 2 集'
+        cases.append(episode)
+        wrong_order = copy.deepcopy(rows)
+        wrong_order[0]['sources'][1]['access'] = '免费'
+        cases.append(wrong_order)
+        duplicate = copy.deepcopy(rows)
+        duplicate[0]['sources'][1]['provider'] = duplicate[0]['sources'][0]['provider']
+        duplicate[0]['sources'][1]['scope'] = duplicate[0]['sources'][0]['scope']
+        cases.append(duplicate)
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            for bad in cases:
+                (root / 'curated.json').write_text(json.dumps(bad))
+                with self.assertRaises(ValueError):
+                    read_curated(root)
