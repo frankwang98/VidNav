@@ -192,6 +192,25 @@
     "cover_source": "https://www.youtube.com/watch?v=uqfIpRfa18A"
   },
   {
+    "id": "hands-up",
+    "channel": "film",
+    "kind": "电影",
+    "title": "举起手来！",
+    "subtitle": "Hands Up! · 郭达、潘长江",
+    "year": 2005,
+    "description": "冯小宁执导的经典抗战喜剧，讲述乡村百姓机智周旋的故事。",
+    "sources": [
+      {
+        "provider": "YouTube · CCTV-6 电影大剧院",
+        "access": "公开入口",
+        "scope": "正片",
+        "url": "https://www.youtube.com/watch?v=zWdVLnDKBGQ"
+      }
+    ],
+    "cover": "https://i.ytimg.com/vi/zWdVLnDKBGQ/hqdefault.jpg",
+    "cover_source": "https://www.youtube.com/watch?v=zWdVLnDKBGQ"
+  },
+  {
     "id": "liang-lin",
     "channel": "learn",
     "kind": "纪录片",
