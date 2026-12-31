@@ -37,7 +37,13 @@ def read_curated(root=Path(__file__).resolve().parent):
     rows = json.loads((root / 'curated.json').read_text(encoding='utf-8'))
     kinds = {'film': {'电影', '电视剧'}, 'learn': {'纪录片', '英语频道'}}
     access_rank = {label: rank for rank, label in enumerate(
-        ('免费', '公开入口', '待核实', '部分会员', '会员', '地区限制'))}
+        ('免费', '公开入口', '限区免费', '待核实', '部分会员', '会员', '地区限制'))}
+    def provider_rank(host):
+        host = host.lower()
+        for rank, domains in enumerate((('youtube.com', 'youtu.be'), ('bilibili.com', 'b23.tv'), ('cctv.com', 'cntv.cn'))):
+            if any(host == d or host.endswith('.' + d) for d in domains):
+                return rank
+        return 3
     episode = re.compile(r'第\s*[\d一二三四五六七八九十百]+\s*集|(?:^|\s)EP\s*\d+\b|单集', re.I)
     if not isinstance(rows, list) or not rows:
         raise ValueError('Expected a nonempty curated list')
@@ -66,7 +72,9 @@ def read_curated(root=Path(__file__).resolve().parent):
             raise ValueError('Expected one or two curated sources')
         urls = set()
         provider_scopes = set()
-        last_rank = -1
+        last_rank = (-1, -1)
+        has_public = any(isinstance(s, dict) and s.get('access') in {'免费', '公开入口'}
+                         for s in row['sources'])
         for source in row['sources']:
             if (not isinstance(source, dict) or
                 any(not isinstance(source.get(field), str) or not source[field].strip()
@@ -81,7 +89,9 @@ def read_curated(root=Path(__file__).resolve().parent):
             key = (source['provider'], source['scope'])
             if key in provider_scopes:
                 raise ValueError('Duplicate viewing scope on the same provider')
-            rank = access_rank[source['access']]
+            if has_public and source['access'] in {'部分会员', '会员'}:
+                raise ValueError('Paid sources are fallback only when no free/public collection is available')
+            rank = (access_rank[source['access']], provider_rank(url.hostname))
             if rank < last_rank:
                 raise ValueError('Curated sources must prioritize free and public access')
             last_rank = rank

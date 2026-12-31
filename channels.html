@@ -86,7 +86,7 @@ article{padding:0;overflow:hidden}
 <div class="heading"><div><h1 id="title"></h1><p>人工精选 · 原站观看 · 手动更新</p></div><span id="status" role="status">正在加载…</span></div>
 <div class="controls"><div class="filters" aria-label="类型筛选" role="group"></div><input id="query" type="search" aria-label="筛选当前频道" placeholder="搜索片名、类型或年份"></div>
 <main aria-label="精选资源"></main>
-<p class="note">每部作品最多两个入口，优先免费完整资源与选集目录；未确认实际播放的链接不标为免费。实际可看内容、会员要求和地区版权以原站为准。VidNav 只提供正版原站入口，不托管或转播影视内容。</p>
+<p class="note">每部作品最多两个入口：优先 YouTube、哔哩哔哩和央视等正版免费全集或完整选集，找不到免费公开入口才保留付费备选。限区免费指该地区目录标注免费，未保证实际播放；收费和地区版权以原站为准。VidNav 只提供正版原站入口，不托管或转播影视内容。</p>
 <script>
 const config={film:{title:'电影剧集',kinds:['电影','电视剧']},learn:{title:'学习纪录',kinds:['纪录片','英语频道']}}
 const requested=new URLSearchParams(location.search).get('channel')
@@ -112,12 +112,21 @@ function element(parent,tag,text,className){
  const el=document.createElement(tag);if(text)el.textContent=text;if(className)el.className=className;parent.append(el);return el
 }
 let records=[],kind='全部',loaded=false,failed=false
-const accessRank={'免费':0,'公开入口':1,'待核实':2,'部分会员':3,'会员':4,'地区限制':5}
+const accessRank={'免费':0,'公开入口':1,'限区免费':2,'待核实':3,'部分会员':4,'会员':5,'地区限制':6}
+function providerRank(source){
+ const host=new URL(source.url).hostname.toLowerCase()
+ const groups=[['youtube.com','youtu.be'],['bilibili.com','b23.tv'],['cctv.com','cntv.cn']]
+ const rank=groups.findIndex(group=>group.some(d=>host===d||host.endsWith('.'+d)))
+ return rank<0?3:rank
+}
 function viewingSources(row){
  const seen=new Set()
- return (Array.isArray(row.sources)?row.sources:[]).filter(s=>{
+ const valid=(Array.isArray(row.sources)?row.sources:[]).filter(s=>{
   try{const u=new URL(s.url);if(u.protocol!=='https:'||seen.has(u.href))return false;seen.add(u.href);return true}catch{return false}
- }).sort((a,b)=>(accessRank[a.access]??99)-(accessRank[b.access]??99)).slice(0,2)
+ })
+ const hasPublic=valid.some(s=>['免费','公开入口'].includes(s.access))
+ return valid.filter(s=>!hasPublic||!['部分会员','会员'].includes(s.access))
+  .sort((a,b)=>(accessRank[a.access]??99)-(accessRank[b.access]??99)||providerRank(a)-providerRank(b)).slice(0,2)
 }
 const icons={'电影':'◉','电视剧':'▣','纪录片':'◇','英语频道':'Aa'}
 const filters=$('.filters')
