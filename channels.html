@@ -36,6 +36,7 @@ h2{font-size:18px;line-height:1.3;margin:1px 0;overflow-wrap:anywhere}
 .desc{margin:3px 0 13px;font-size:13px;color:var(--muted)}
 .sources{display:grid;gap:4px;margin-top:auto}
 .source{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;color:inherit;text-decoration:none;min-width:0}
+.source-unavailable{font-size:12px;color:var(--muted);border:1px dashed var(--line);border-radius:8px;padding:8px;overflow-wrap:anywhere}
 .source:hover{border-color:var(--accent);background:var(--soft)}
 .source strong{font-size:12px;line-height:1.35;display:block;overflow-wrap:anywhere}
 .source small{display:block;color:var(--muted);font-size:11px;line-height:1.35;overflow-wrap:anywhere}
@@ -86,7 +87,7 @@ article{padding:0;overflow:hidden}
 <div class="heading"><div><h1 id="title"></h1><p>人工精选 · 原站观看 · 手动更新</p></div><span id="status" role="status">正在加载…</span></div>
 <div class="controls"><div class="filters" aria-label="类型筛选" role="group"></div><input id="query" type="search" aria-label="筛选当前频道" placeholder="搜索片名、类型或年份"></div>
 <main aria-label="精选资源"></main>
-<p class="note">每部作品最多两个入口：优先 YouTube、哔哩哔哩和央视等正版免费全集或完整选集，找不到免费公开入口才保留付费备选。限区免费指该地区目录标注免费，未保证实际播放；收费和地区版权以原站为准。VidNav 只提供正版原站入口，不托管或转播影视内容。</p>
+<p class="note">每部作品至多一个免费入口，优先 YouTube、哔哩哔哩、央视；仅国际电影可例外使用其他正版免费平台。没有可靠免费资源时保留片名并标注暂无，不列会员、单集或搜索结果。限区免费指该地区目录标注免费，实际播放以原站及地区版权为准。VidNav 不托管或转播影视内容。</p>
 <script>
 const config={film:{title:'电影剧集',kinds:['电影','电视剧']},learn:{title:'学习纪录',kinds:['纪录片','英语频道']}}
 const requested=new URLSearchParams(location.search).get('channel')
@@ -112,21 +113,20 @@ function element(parent,tag,text,className){
  const el=document.createElement(tag);if(text)el.textContent=text;if(className)el.className=className;parent.append(el);return el
 }
 let records=[],kind='全部',loaded=false,failed=false
-const accessRank={'免费':0,'公开入口':1,'限区免费':2,'待核实':3,'部分会员':4,'会员':5,'地区限制':6}
-function providerRank(source){
- const host=new URL(source.url).hostname.toLowerCase()
- const groups=[['youtube.com','youtu.be'],['bilibili.com','b23.tv'],['cctv.com','cntv.cn']]
- const rank=groups.findIndex(group=>group.some(d=>host===d||host.endsWith('.'+d)))
- return rank<0?3:rank
-}
+const freeAccess=new Set(['免费','公开入口','限区免费'])
+const approvedDomains=['youtube.com','youtu.be','bilibili.com','b23.tv','cctv.com','cntv.cn']
+const matchDomain=(host,domains)=>domains.some(d=>host===d||host.endsWith('.'+d))
 function viewingSources(row){
- const seen=new Set()
- const valid=(Array.isArray(row.sources)?row.sources:[]).filter(s=>{
-  try{const u=new URL(s.url);if(u.protocol!=='https:'||seen.has(u.href))return false;seen.add(u.href);return true}catch{return false}
- })
- const hasPublic=valid.some(s=>['免费','公开入口'].includes(s.access))
- return valid.filter(s=>!hasPublic||!['部分会员','会员'].includes(s.access))
-  .sort((a,b)=>(accessRank[a.access]??99)-(accessRank[b.access]??99)||providerRank(a)-providerRank(b)).slice(0,2)
+ return (Array.isArray(row.sources)?row.sources:[]).filter(s=>{
+  try{
+   const u=new URL(s.url),host=u.hostname.toLowerCase()
+   if(u.protocol!=='https:'||u.username||u.password||!freeAccess.has(s.access))return false
+   if(!matchDomain(host,approvedDomains)&&!(row.kind==='电影'&&row.international_film===true&&s.access!=='公开入口'))return false
+   if(/第\s*[\d一二三四五六七八九十百]+\s*集|(?:^|\s)EP\s*\d+\b|单集/i.test(s.scope))return false
+   if(matchDomain(host,['youtube.com','youtu.be'])&&(u.pathname==='/results'||(row.kind==='电视剧'&&!(u.pathname==='/playlist'&&u.searchParams.has('list')))))return false
+   return true
+  }catch{return false}
+ }).slice(0,1)
 }
 const icons={'电影':'◉','电视剧':'▣','纪录片':'◇','英语频道':'Aa'}
 const filters=$('.filters')
@@ -149,7 +149,7 @@ function render(){
   const card=element(container,'article')
   card.dataset.id=r.id
 
-  const cover=element(card,'a',null,'featured-cover')
+  const cover=element(card,choices.length?'a':'div',null,'featured-cover')
   cover.dataset.kind=r.kind
   if(choices.length){cover.href=choices[0].url;cover.target='_blank';cover.rel='noopener noreferrer';cover.setAttribute('aria-label','打开'+r.title+'的首选观看入口')}
   const fallback=element(cover,'div',null,'cover-fallback')
@@ -180,6 +180,7 @@ function render(){
   element(info,'h2',r.title);element(info,'div',r.subtitle,'subtitle')
   element(body,'p',r.description,'desc')
   const sources=element(body,'div',null,'sources')
+  if(!choices.length) element(sources,'div',r.availability_note||'暂无核实的免费资源','source-unavailable')
   for(const s of choices){
    let url;try{url=new URL(s.url);if(url.protocol!=='https:')continue}catch{continue}
    const a=element(sources,'a',null,'source')

@@ -30,11 +30,16 @@ def verify_sources(page, rows, channel):
         card = page.locator(f'article[data-id="{row["id"]}"]')
         choices = card.locator('.source')
         expect(choices).to_have_count(len(row['sources']))
-        assert 1 <= choices.count() <= 2
+        assert 0 <= choices.count() <= 1
         expected = page.evaluate('(urls) => urls.map(u => new URL(u).href)',
                                  [s['url'] for s in row['sources']])
         assert choices.evaluate_all('(els) => els.map(a => a.href)') == expected, row['id']
-        expect(card.locator('.featured-cover')).to_have_attribute('href', row['sources'][0]['url'])
+        if row['sources']:
+            expect(card.locator('.featured-cover')).to_have_attribute('href', row['sources'][0]['url'])
+            expect(card.locator('.source-unavailable')).to_have_count(0)
+        else:
+            expect(card.locator('a.featured-cover')).to_have_count(0)
+            expect(card.locator('.source-unavailable')).to_have_text(row['availability_note'])
         assert card.evaluate('(el) => el.scrollWidth <= el.clientWidth + 1'), row['id']
 
 

@@ -13,16 +13,11 @@
         "access": "限区免费",
         "scope": "正片 · 广告免费，播放待核",
         "url": "https://tubitv.com/movies/603320/pearl-harbor"
-      },
-      {
-        "provider": "哔哩哔哩",
-        "access": "会员",
-        "scope": "正片 183 分钟",
-        "url": "https://www.bilibili.com/bangumi/media/md28350227"
       }
     ],
     "cover": "https://disney.images.edge.bamgrid.com/ripcut-delivery/v2/variant/disney/de7da164-eca5-4002-a93f-3f53df134166/compose?format=webp&width=2560",
-    "cover_source": "https://www.disneyplus.com/zh-sg/browse/entity-2d2d93bd-0358-409e-b0d9-82b3678d9903"
+    "cover_source": "https://www.disneyplus.com/zh-sg/browse/entity-2d2d93bd-0358-409e-b0d9-82b3678d9903",
+    "international_film": true
   },
   {
     "id": "shawshank",
@@ -38,16 +33,11 @@
         "access": "限区免费",
         "scope": "正片 · 广告免费，播放待核",
         "url": "https://www.youtube.com/watch?v=VrRr3sUmC18"
-      },
-      {
-        "provider": "哔哩哔哩",
-        "access": "会员",
-        "scope": "正片 142 分钟",
-        "url": "https://www.bilibili.com/bangumi/media/md28221956"
       }
     ],
     "cover": "https://i.ytimg.com/vi/PLl99DlL6b4/hqdefault.jpg",
-    "cover_source": "https://www.youtube.com/watch?v=PLl99DlL6b4"
+    "cover_source": "https://www.youtube.com/watch?v=PLl99DlL6b4",
+    "international_film": true
   },
   {
     "id": "liangjian",
@@ -76,22 +66,10 @@
     "subtitle": "In the Name of the People",
     "year": 2017,
     "description": "检察官侯亮平的反腐调查。",
-    "sources": [
-      {
-        "provider": "优酷",
-        "access": "部分会员",
-        "scope": "52 集 TV 版选集",
-        "url": "https://v.youku.com/v_show/id_XMjY3MTQ2MDE0OA==.html?scm=20140719.apircmd.298496.video_XMjY3MTQ2MDE0OA%3D%3D"
-      },
-      {
-        "provider": "爱奇艺国际",
-        "access": "地区限制",
-        "scope": "52 集目录",
-        "url": "https://www.iq.com/album/%E4%BA%BA%E6%B0%91%E7%9A%84%E5%90%8D%E4%B9%89-2017-19rrh9fkap?lang=zh_cn"
-      }
-    ],
+    "sources": [],
     "cover": "https://0img.hitv.com/preview/internettv/sp_images/ott/2017/dianshiju/313702/20170329151932802-new.jpg",
-    "cover_source": "https://www.mgtv.com/h/313702.html"
+    "cover_source": "https://www.mgtv.com/h/313702.html",
+    "availability_note": "找到 YouTube 全集候选，但发布授权未核实。"
   },
   {
     "id": "yu-zui",
@@ -101,22 +79,10 @@
     "subtitle": "Yu Zui · 第 1、2 季",
     "year": 2016,
     "description": "警校学生走上卧底调查之路。",
-    "sources": [
-      {
-        "provider": "爱奇艺国际",
-        "access": "地区限制",
-        "scope": "第 1 季 · 12 集目录",
-        "url": "https://www.iq.com/album/%E4%BD%99%E7%BD%AA%E7%AC%AC1%E5%AD%A3-2016-19rrhalsbx?lang=zh_cn"
-      },
-      {
-        "provider": "爱奇艺国际",
-        "access": "地区限制",
-        "scope": "第 2 季 · 12 集目录",
-        "url": "https://www.iq.com/album/%E4%BD%99%E7%BD%AA%E7%AC%AC2%E5%AD%A3-2016-19rrhal3fp?lang=zh_cn"
-      }
-    ],
+    "sources": [],
     "cover": "https://m.media-amazon.com/images/M/MV5BMmYxNjhjOTctMjIwMC00ZTNiLWJlZTktZjZiMGNhYjA2YTgzXkEyXkFqcGc%40._V1_FMjpg_UX1000_.jpg",
-    "cover_source": "https://www.imdb.com/title/tt5925192/"
+    "cover_source": "https://www.imdb.com/title/tt5925192/",
+    "availability_note": "找到 YouTube 分季片单，但发布授权未核实。"
   },
   {
     "id": "spring",
@@ -129,15 +95,9 @@
     "sources": [
       {
         "provider": "YouTube · 优酷官方",
-        "access": "待核实",
-        "scope": "39 个不同集号 · 缺 32，地区待核",
-        "url": "https://www.youtube.com/playlist?list=PLIPiKkS-FpK_nzCzHK08FbJauxQHwayBO"
-      },
-      {
-        "provider": "优酷",
-        "access": "部分会员",
-        "scope": "40 集选集",
-        "url": "https://v.youku.com/v_show/id_XMjkwMDE4NDQyNA%3D%3D.html?scm=20140719.apircmd.298496.video_XMjkwMDE4NDQyNA%3D%3D"
+        "access": "公开入口",
+        "scope": "40 集完整播放列表",
+        "url": "https://www.youtube.com/playlist?list=PLogLib6e6DfRxBEfgTbnrfchKQAtgvx0D"
       }
     ],
     "cover": "https://i.ytimg.com/vi/pxOtP_Ghlqg/hqdefault.jpg",
@@ -157,12 +117,6 @@
         "access": "公开入口",
         "scope": "第一部选集",
         "url": "https://tv.cctv.com/2016/05/19/VIDAxENJbzJHNza1PjpI87HL160519.shtml"
-      },
-      {
-        "provider": "央视网",
-        "access": "公开入口",
-        "scope": "第二部选集",
-        "url": "https://tv.cctv.com/2016/05/19/VIDAhcuuioDX1ucKohsdujCK160519.shtml"
       }
     ],
     "cover": "https://p4.img.cctvpic.com/imagepic/C19082/ibugu/images/img1274170452283180.jpg",
@@ -201,12 +155,6 @@
         "access": "公开入口",
         "scope": "第二部选集",
         "url": "https://tv.cctv.com/2012/11/27/VIDA1353995345951660.shtml"
-      },
-      {
-        "provider": "央视网",
-        "access": "公开入口",
-        "scope": "第三部 31 集选集",
-        "url": "https://tv.cctv.com/2023/05/17/VIDA3XN4A7nVjLifRvGPLe4T230517.shtml"
       }
     ],
     "cover": "https://p3.img.cctvpic.com/imagepic/dianshiju/other/chuishibandegushi/ibugu/images/img1262846575502766.jpg",
@@ -264,12 +212,6 @@
         "access": "公开入口",
         "scope": "第 2 季选集",
         "url": "https://tv.cctv.com/2017/01/16/VIDASCrsK4AHeyngdle96S5t170116.shtml"
-      },
-      {
-        "provider": "爱奇艺国际",
-        "access": "地区限制",
-        "scope": "第 1 季 · 12 集目录",
-        "url": "https://www.iq.com/album/%E6%B1%BD%E8%BD%A6%E7%99%BE%E5%B9%B4-%E7%AC%AC%E4%B8%80%E5%AD%A3-2012-19rrk2k2qh?lang=zh_cn"
       }
     ],
     "cover": "https://i.ytimg.com/vi/asGt3aY-630/hqdefault.jpg",
@@ -289,12 +231,6 @@
         "access": "公开入口",
         "scope": "12 集官方播放列表",
         "url": "https://www.youtube.com/playlist?list=PLwXMmy5fUrVzrhuQ4Bp-CB9qIN1rOmhdf"
-      },
-      {
-        "provider": "央视网",
-        "access": "公开入口",
-        "scope": "12 集正片目录",
-        "url": "https://jishi.cntv.cn/2015/04/24/VIDA1429839178145393.shtml"
       }
     ],
     "cover": "https://p3.img.cctvpic.com/imagepic/politics/daguojueqi/ibugu/images/img1263639343362358.jpg",
@@ -314,12 +250,6 @@
         "access": "公开入口",
         "scope": "第一季 6 集官方片单",
         "url": "https://www.youtube.com/playlist?list=PLwXMmy5fUrVw0u4AxkF0HOcpkGoo5DA4M"
-      },
-      {
-        "provider": "央视网",
-        "access": "公开入口",
-        "scope": "第一季 6 集",
-        "url": "https://jingji.cntv.cn/special/daguozhongqi/index.shtml"
       }
     ],
     "cover": "https://p4.img.cctvpic.com/photoAlbum/page/performance/img/2013/11/7/1383786302547_72.jpg",
@@ -386,16 +316,10 @@
     "subtitle": "商业 · 经济史",
     "year": 2010,
     "description": "从公司的诞生、市场演进和组织创新理解现代商业社会。",
-    "sources": [
-      {
-        "provider": "哔哩哔哩",
-        "access": "会员",
-        "scope": "10 集正版选集 · 地区可能受限",
-        "url": "https://www.bilibili.com/bangumi/media/md28233878"
-      }
-    ],
+    "sources": [],
     "cover": "https://i0.hdslb.com/bfs/bangumi/image/031d92b4f0409e42e7dc52ec5c1fe75ca46352fa.png",
-    "cover_source": "https://www.bilibili.com/bangumi/play/ep392627"
+    "cover_source": "https://www.bilibili.com/bangumi/play/ep392627",
+    "availability_note": "暂未确认三个指定平台的免费正片全集。"
   },
   {
     "id": "super-engineering",
@@ -430,12 +354,6 @@
         "access": "公开入口",
         "scope": "18 集重制版 · 英语",
         "url": "https://www.youtube.com/playlist?list=PLtaR0lZhSyAPLuoSbMA29s3Ry8ZUvKff3"
-      },
-      {
-        "provider": "Tim Hunkin 作者官网",
-        "access": "公开入口",
-        "scope": "18 集原作者视频目录",
-        "url": "https://www.timhunkin.com/a243_Secret-Life-of-Machines-intro.htm"
       }
     ],
     "cover": "https://i.ytimg.com/vi/Tnj40F68xe4/hqdefault.jpg",
