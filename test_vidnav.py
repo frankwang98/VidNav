@@ -108,32 +108,33 @@ class CuratedTest(unittest.TestCase):
         from collect import read_curated
         rows = read_curated()
         for row in rows:
-            self.assertLessEqual(len(row['sources']), 2, row['id'])
+            self.assertLessEqual(len(row['sources']), 1, row['id'])
         cases = []
         too_many = copy.deepcopy(rows)
         too_many[0]['sources'].append(dict(provider='Extra', scope='正片',
-                                           access='会员', url='https://example.com/movie'))
+                                           access='免费', url='https://www.youtube.com/watch?v=example'))
         cases.append(too_many)
+        for access in ('会员', '部分会员', '待核实', '地区限制'):
+            paid = copy.deepcopy(rows)
+            paid[0]['sources'][0]['access'] = access
+            cases.append(paid)
         episode = copy.deepcopy(rows)
         episode[0]['sources'][0]['scope'] = '第 2 集'
         cases.append(episode)
-        wrong_order = copy.deepcopy(rows)
-        wrong_order[0]['sources'][0]['access'] = '地区限制'
-        wrong_order[0]['sources'][1]['access'] = '免费'
-        cases.append(wrong_order)
-        paid_with_public = copy.deepcopy(rows)
-        paid_with_public[0]['sources'][0]['access'] = '公开入口'
-        paid_with_public[0]['sources'][1]['access'] = '会员'
-        cases.append(paid_with_public)
-        provider_order = copy.deepcopy(rows)
-        provider_order[0]['sources'] = [
-            dict(provider='央视网', access='公开入口', scope='正片', url='https://tv.cctv.com/film'),
-            dict(provider='YouTube', access='公开入口', scope='正片', url='https://www.youtube.com/watch?v=example')]
-        cases.append(provider_order)
-        duplicate = copy.deepcopy(rows)
-        duplicate[0]['sources'][1]['provider'] = duplicate[0]['sources'][0]['provider']
-        duplicate[0]['sources'][1]['scope'] = duplicate[0]['sources'][0]['scope']
-        cases.append(duplicate)
+        foreign_series = copy.deepcopy(rows)
+        row = next(r for r in foreign_series if r['id'] == 'spring')
+        row['sources'][0]['url'] = 'https://www.iq.com/album/example'
+        cases.append(foreign_series)
+        single_episode = copy.deepcopy(rows)
+        row = next(r for r in single_episode if r['id'] == 'spring')
+        row['sources'][0]['url'] = 'https://www.youtube.com/watch?v=example'
+        cases.append(single_episode)
+        search = copy.deepcopy(rows)
+        search[0]['sources'][0]['url'] = 'https://www.youtube.com/results?search_query=example'
+        cases.append(search)
+        missing_note = copy.deepcopy(rows)
+        missing_note[0]['sources'] = []
+        cases.append(missing_note)
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
             for bad in cases:

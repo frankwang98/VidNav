@@ -17,7 +17,7 @@
 - [电影剧集](https://frankwang98.asia/VidNav/channels.html?channel=film)：电影、电视剧。
 - [学习纪录](https://frankwang98.asia/VidNav/channels.html?channel=learn)：纪录片、学习频道。
 
-片单维护于 [curated.json](curated.json)，每条资源只保留 1–2 个正版观看入口，免费和公开点播优先，同等可用性按 YouTube → 哔哩哔哩 → 央视 → 其他正版平台排序；存在完整免费或公开选集时不保留会员入口，只有未找到时才保留付费备选。使用正片、全集播放列表或整季选集，避免重复列出单集。美国等特定地区有免费目录但播放尚未确认时标注「限区免费」，会员、地区限制和待核实状态分别标注。提交到 `main` 后自动发布，日常视频采集不会修改片单。VidNav 仅提供链接，实际播放、收费和地区版权以原站为准。
+片单维护于 [curated.json](curated.json)。每部作品最多一个免费正片、全集或整季目录，按 YouTube → 哔哩哔哩 → 央视寻找；仅国际电影（显式 `international_film`）可使用其他正版免费平台。禁止会员、试看、单集、搜索结果及重复入口。暂无可靠免费资源时保留作品资料，`sources: []` 并填写 `availability_note`，不显示虚假观看按钮。限区免费需说明地区和播放核验情况。提交到 `main` 后自动发布，日常视频采集不会修改片单。VidNav 仅提供链接，实际播放和地区版权以原站为准。
 
 ## 更新视频库
 

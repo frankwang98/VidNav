@@ -4,7 +4,7 @@ import re
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.request import urlopen
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, parse_qs
 
 from vidnav import POOL, search
 
@@ -36,14 +36,10 @@ def read_curated(root=Path(__file__).resolve().parent):
     """Validate the manually maintained catalog before publishing it."""
     rows = json.loads((root / 'curated.json').read_text(encoding='utf-8'))
     kinds = {'film': {'电影', '电视剧'}, 'learn': {'纪录片', '英语频道'}}
-    access_rank = {label: rank for rank, label in enumerate(
-        ('免费', '公开入口', '限区免费', '待核实', '部分会员', '会员', '地区限制'))}
-    def provider_rank(host):
-        host = host.lower()
-        for rank, domains in enumerate((('youtube.com', 'youtu.be'), ('bilibili.com', 'b23.tv'), ('cctv.com', 'cntv.cn'))):
-            if any(host == d or host.endswith('.' + d) for d in domains):
-                return rank
-        return 3
+    free_access = {'免费', '公开入口', '限区免费'}
+    approved_domains = ('youtube.com', 'youtu.be', 'bilibili.com', 'b23.tv', 'cctv.com', 'cntv.cn')
+    def matches_domain(host, domains):
+        return any(host == d or host.endswith('.' + d) for d in domains)
     episode = re.compile(r'第\s*[\d一二三四五六七八九十百]+\s*集|(?:^|\s)EP\s*\d+\b|单集', re.I)
     if not isinstance(rows, list) or not rows:
         raise ValueError('Expected a nonempty curated list')
@@ -68,35 +64,36 @@ def read_curated(root=Path(__file__).resolve().parent):
                 if (image_url.scheme != 'https' or not image_url.hostname
                         or image_url.username or image_url.password):
                     raise ValueError('Invalid curated cover URL')
-        if not isinstance(row.get('sources'), list) or not 1 <= len(row['sources']) <= 2:
-            raise ValueError('Expected one or two curated sources')
-        urls = set()
-        provider_scopes = set()
-        last_rank = (-1, -1)
-        has_public = any(isinstance(s, dict) and s.get('access') in {'免费', '公开入口'}
-                         for s in row['sources'])
-        for source in row['sources']:
-            if (not isinstance(source, dict) or
-                any(not isinstance(source.get(field), str) or not source[field].strip()
-                    for field in ('provider', 'scope', 'access', 'url'))):
-                raise ValueError('Invalid curated source')
-            url = urlsplit(source['url'])
-            if (url.scheme != 'https' or not url.hostname or url.username or url.password
-                    or source['access'] not in access_rank or source['url'] in urls):
-                raise ValueError('Invalid or duplicate curated URL or access label')
-            if episode.search(source['scope']):
-                raise ValueError('Use a title-level or season-level collection, not an individual episode')
-            key = (source['provider'], source['scope'])
-            if key in provider_scopes:
-                raise ValueError('Duplicate viewing scope on the same provider')
-            if has_public and source['access'] in {'部分会员', '会员'}:
-                raise ValueError('Paid sources are fallback only when no free/public collection is available')
-            rank = (access_rank[source['access']], provider_rank(url.hostname))
-            if rank < last_rank:
-                raise ValueError('Curated sources must prioritize free and public access')
-            last_rank = rank
-            provider_scopes.add(key)
-            urls.add(source['url'])
+        if 'international_film' in row and (row['international_film'] is not True or row['kind'] != '电影'):
+            raise ValueError('Only international films may use an external free platform')
+        if not isinstance(row.get('sources'), list) or len(row['sources']) > 1:
+            raise ValueError('At most one curated source is allowed')
+        if not row['sources']:
+            if not isinstance(row.get('availability_note'), str) or not row['availability_note'].strip():
+                raise ValueError('Missing no-source availability note')
+            continue
+        if 'availability_note' in row:
+            raise ValueError('Remove no-source note once a source is verified')
+        source = row['sources'][0]
+        if (not isinstance(source, dict) or
+            any(not isinstance(source.get(field), str) or not source[field].strip()
+                for field in ('provider', 'scope', 'access', 'url'))):
+            raise ValueError('Invalid curated source')
+        url = urlsplit(source['url'])
+        if (url.scheme != 'https' or not url.hostname or url.username or url.password
+                or source['access'] not in free_access):
+            raise ValueError('Only free HTTPS sources are allowed')
+        host = url.hostname.lower()
+        if not matches_domain(host, approved_domains):
+            if not row.get('international_film') or source['access'] not in {'免费', '限区免费'}:
+                raise ValueError('Only international films may use a verified free external platform')
+        if episode.search(source['scope']):
+            raise ValueError('Use a title-level or season-level collection, not an individual episode')
+        if matches_domain(host, ('youtube.com', 'youtu.be')):
+            if url.path == '/results':
+                raise ValueError('A search result is not a viewing entry')
+            if row['kind'] == '电视剧' and not (url.path == '/playlist' and parse_qs(url.query).get('list')):
+                raise ValueError('YouTube series require a playlist, not an individual episode')
     return rows
 
 
