@@ -66,10 +66,16 @@
     "subtitle": "In the Name of the People",
     "year": 2017,
     "description": "检察官侯亮平的反腐调查。",
-    "sources": [],
+    "sources": [
+      {
+        "provider": "YouTube",
+        "access": "公开入口",
+        "scope": "55 集播放列表（用户提供）",
+        "url": "https://www.youtube.com/playlist?list=PLJpCdaWK6PVo7yhl9Hl9oTmoa0vz191Ev"
+      }
+    ],
     "cover": "https://0img.hitv.com/preview/internettv/sp_images/ott/2017/dianshiju/313702/20170329151932802-new.jpg",
-    "cover_source": "https://www.mgtv.com/h/313702.html",
-    "availability_note": "找到 YouTube 全集候选，但发布授权未核实。"
+    "cover_source": "https://www.mgtv.com/h/313702.html"
   },
   {
     "id": "yu-zui",
