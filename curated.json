@@ -85,10 +85,16 @@
     "subtitle": "Yu Zui · 第 1、2 季",
     "year": 2016,
     "description": "警校学生走上卧底调查之路。",
-    "sources": [],
+    "sources": [
+      {
+        "provider": "YouTube",
+        "access": "公开入口",
+        "scope": "第一季 12 集播放列表（用户提供）",
+        "url": "https://www.youtube.com/playlist?list=PLNWEiphPv-YotAx1m2TqTDj4lfjy5Dpdg"
+      }
+    ],
     "cover": "https://m.media-amazon.com/images/M/MV5BMmYxNjhjOTctMjIwMC00ZTNiLWJlZTktZjZiMGNhYjA2YTgzXkEyXkFqcGc%40._V1_FMjpg_UX1000_.jpg",
-    "cover_source": "https://www.imdb.com/title/tt5925192/",
-    "availability_note": "找到 YouTube 分季片单，但发布授权未核实。"
+    "cover_source": "https://www.imdb.com/title/tt5925192/"
   },
   {
     "id": "spring",
@@ -313,19 +319,6 @@
     ],
     "cover": "https://i.ytimg.com/vi/d95J8yzvjbQ/hqdefault.jpg",
     "cover_source": "https://www.youtube.com/watch?v=d95J8yzvjbQ"
-  },
-  {
-    "id": "power-of-corporations",
-    "channel": "learn",
-    "kind": "纪录片",
-    "title": "公司的力量",
-    "subtitle": "商业 · 经济史",
-    "year": 2010,
-    "description": "从公司的诞生、市场演进和组织创新理解现代商业社会。",
-    "sources": [],
-    "cover": "https://i0.hdslb.com/bfs/bangumi/image/031d92b4f0409e42e7dc52ec5c1fe75ca46352fa.png",
-    "cover_source": "https://www.bilibili.com/bangumi/play/ep392627",
-    "availability_note": "暂未确认三个指定平台的免费正片全集。"
   },
   {
     "id": "super-engineering",
