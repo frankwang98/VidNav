@@ -130,7 +130,7 @@
       {
         "provider": "YouTube · 优酷官方",
         "access": "待核实",
-        "scope": "播放列表 · 集数及地区待核",
+        "scope": "39 个不同集号 · 缺 32，地区待核",
         "url": "https://www.youtube.com/playlist?list=PLIPiKkS-FpK_nzCzHK08FbJauxQHwayBO"
       },
       {
@@ -285,6 +285,12 @@
     "description": "考察近代世界大国兴衰与现代化历程。",
     "sources": [
       {
+        "provider": "YouTube · CCTV纪录",
+        "access": "公开入口",
+        "scope": "12 集官方播放列表",
+        "url": "https://www.youtube.com/playlist?list=PLwXMmy5fUrVzrhuQ4Bp-CB9qIN1rOmhdf"
+      },
+      {
         "provider": "央视网",
         "access": "公开入口",
         "scope": "12 集正片目录",
@@ -303,6 +309,12 @@
     "year": 2013,
     "description": "中国装备制造业的发展与创新。",
     "sources": [
+      {
+        "provider": "YouTube · CCTV纪录",
+        "access": "公开入口",
+        "scope": "第一季 6 集官方片单",
+        "url": "https://www.youtube.com/playlist?list=PLwXMmy5fUrVw0u4AxkF0HOcpkGoo5DA4M"
+      },
       {
         "provider": "央视网",
         "access": "公开入口",
@@ -416,7 +428,7 @@
       {
         "provider": "YouTube · Tim Hunkin",
         "access": "公开入口",
-        "scope": "重制版播放列表 · 英语",
+        "scope": "18 集重制版 · 英语",
         "url": "https://www.youtube.com/playlist?list=PLtaR0lZhSyAPLuoSbMA29s3Ry8ZUvKff3"
       },
       {
