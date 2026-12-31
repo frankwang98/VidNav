@@ -9,16 +9,16 @@
     "description": "友情、爱情与战争年代的命运。",
     "sources": [
       {
+        "provider": "Tubi（美国）",
+        "access": "限区免费",
+        "scope": "正片 · 广告免费，播放待核",
+        "url": "https://tubitv.com/movies/603320/pearl-harbor"
+      },
+      {
         "provider": "哔哩哔哩",
         "access": "会员",
         "scope": "正片 183 分钟",
         "url": "https://www.bilibili.com/bangumi/media/md28350227"
-      },
-      {
-        "provider": "Disney+（新加坡）",
-        "access": "会员",
-        "scope": "正片",
-        "url": "https://www.disneyplus.com/zh-sg/browse/entity-2d2d93bd-0358-409e-b0d9-82b3678d9903"
       }
     ],
     "cover": "https://disney.images.edge.bamgrid.com/ripcut-delivery/v2/variant/disney/de7da164-eca5-4002-a93f-3f53df134166/compose?format=webp&width=2560",
@@ -34,16 +34,16 @@
     "description": "关于希望、友情与坚持的经典电影。",
     "sources": [
       {
+        "provider": "YouTube Movies（美国）",
+        "access": "限区免费",
+        "scope": "正片 · 广告免费，播放待核",
+        "url": "https://www.youtube.com/watch?v=VrRr3sUmC18"
+      },
+      {
         "provider": "哔哩哔哩",
         "access": "会员",
         "scope": "正片 142 分钟",
         "url": "https://www.bilibili.com/bangumi/media/md28221956"
-      },
-      {
-        "provider": "Netflix（马来西亚）",
-        "access": "会员",
-        "scope": "正片",
-        "url": "https://www.netflix.com/my-en/title/70005379"
       }
     ],
     "cover": "https://i.ytimg.com/vi/PLl99DlL6b4/hqdefault.jpg",
@@ -63,12 +63,6 @@
         "access": "公开入口",
         "scope": "26 集版",
         "url": "https://tv.cctv.com/2012/12/03/VIDA1354512311612143.shtml"
-      },
-      {
-        "provider": "哔哩哔哩",
-        "access": "会员",
-        "scope": "30 集版",
-        "url": "https://www.bilibili.com/bangumi/media/md21448"
       }
     ],
     "cover": "https://p5.img.cctvpic.com/photoAlbum/vms/standard/img/2020/5/20/VSETYigTldWkcHwocINdAFuf200520.jpg",
@@ -85,9 +79,9 @@
     "sources": [
       {
         "provider": "优酷",
-        "access": "会员",
-        "scope": "52 集电视版 · 选集搜索",
-        "url": "https://so.youku.com/search/q_%E4%BA%BA%E6%B0%91%E7%9A%84%E5%90%8D%E4%B9%89?searchfrom=5"
+        "access": "部分会员",
+        "scope": "52 集 TV 版选集",
+        "url": "https://v.youku.com/v_show/id_XMjY3MTQ2MDE0OA==.html?scm=20140719.apircmd.298496.video_XMjY3MTQ2MDE0OA%3D%3D"
       },
       {
         "provider": "爱奇艺国际",
@@ -136,7 +130,7 @@
       {
         "provider": "YouTube · 优酷官方",
         "access": "待核实",
-        "scope": "播放列表 · 集数待核",
+        "scope": "播放列表 · 集数及地区待核",
         "url": "https://www.youtube.com/playlist?list=PLIPiKkS-FpK_nzCzHK08FbJauxQHwayBO"
       },
       {
@@ -384,7 +378,7 @@
       {
         "provider": "哔哩哔哩",
         "access": "会员",
-        "scope": "10 集正版选集",
+        "scope": "10 集正版选集 · 地区可能受限",
         "url": "https://www.bilibili.com/bangumi/media/md28233878"
       }
     ],
@@ -420,9 +414,15 @@
     "description": "Tim Hunkin 用实践演示汽车、家电、电梯等日常机器的历史与原理。",
     "sources": [
       {
+        "provider": "YouTube · Tim Hunkin",
+        "access": "公开入口",
+        "scope": "重制版播放列表 · 英语",
+        "url": "https://www.youtube.com/playlist?list=PLtaR0lZhSyAPLuoSbMA29s3Ry8ZUvKff3"
+      },
+      {
         "provider": "Tim Hunkin 作者官网",
         "access": "公开入口",
-        "scope": "三季视频目录 · 英语",
+        "scope": "18 集原作者视频目录",
         "url": "https://www.timhunkin.com/a243_Secret-Life-of-Machines-intro.htm"
       }
     ],

@@ -118,8 +118,18 @@ class CuratedTest(unittest.TestCase):
         episode[0]['sources'][0]['scope'] = '第 2 集'
         cases.append(episode)
         wrong_order = copy.deepcopy(rows)
+        wrong_order[0]['sources'][0]['access'] = '地区限制'
         wrong_order[0]['sources'][1]['access'] = '免费'
         cases.append(wrong_order)
+        paid_with_public = copy.deepcopy(rows)
+        paid_with_public[0]['sources'][0]['access'] = '公开入口'
+        paid_with_public[0]['sources'][1]['access'] = '会员'
+        cases.append(paid_with_public)
+        provider_order = copy.deepcopy(rows)
+        provider_order[0]['sources'] = [
+            dict(provider='央视网', access='公开入口', scope='正片', url='https://tv.cctv.com/film'),
+            dict(provider='YouTube', access='公开入口', scope='正片', url='https://www.youtube.com/watch?v=example')]
+        cases.append(provider_order)
         duplicate = copy.deepcopy(rows)
         duplicate[0]['sources'][1]['provider'] = duplicate[0]['sources'][0]['provider']
         duplicate[0]['sources'][1]['scope'] = duplicate[0]['sources'][0]['scope']
