@@ -100,6 +100,7 @@ def read_curated(root=Path(__file__).resolve().parent):
 def publish(catalog, out=Path('dist'), root=Path(__file__).resolve().parent):
     curated = read_curated(root)
     out.mkdir(exist_ok=True, parents=True)
+    (out / 'favicon.svg').write_bytes((root / 'favicon.svg').read_bytes())
     (out / 'videos.json').write_text(json.dumps(catalog, ensure_ascii=False), encoding='utf-8')
     page = (root / 'index.html').read_text(encoding='utf-8')
     (out / 'index.html').write_text(page.replace('const libraryMode=false', 'const libraryMode=true'), encoding='utf-8')
