@@ -218,8 +218,14 @@
     "subtitle": "Soldiers Sortie · 王宝强、张译",
     "year": 2006,
     "description": "农村青年许三多在军旅生活中磨炼意志、收获战友情并不断成长。",
-    "sources": [],
-    "availability_note": "暂未核实正版免费全集入口",
+    "sources": [
+      {
+        "provider": "YouTube · 橙子影视",
+        "access": "公开入口",
+        "scope": "30 集播放列表（授权未核）",
+        "url": "https://www.youtube.com/playlist?list=PLCA_sYp__ahU-sN08t857Y-tCPAZtmWxD"
+      }
+    ],
     "cover": "https://m.media-amazon.com/images/M/MV5BYjcwOTRhZGMtOTk4Mi00MDc1LWEzOGUtYTBjZDI5MjJmOTM2XkEyXkFqcGc%40._V1_FMjpg_UX1000_.jpg",
     "cover_source": "https://www.imdb.com/title/tt1501154/"
   },
